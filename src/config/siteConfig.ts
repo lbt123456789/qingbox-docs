@@ -119,7 +119,7 @@ export const siteConfig = {
     title: "下载 QingBox 一键配置工具",
     badge: "推荐先安装",
     summary:
-      "先下载对应系统的一键配置脚本。脚本只在本机配置 Codex：写入接口地址，并把密钥保存为仅 Codex 读取的 QINGBOX_API_KEY。这个文档站不会收集密钥。之后运行 Codex 时，Codex 会把密钥、对话和它读取的文件发送到 QingBox 中转地址。api.qydw.men 由晴幼个人（QingBox）运营。该地址不是 DeepSeek 或 OpenAI 的官方接口。脚本不会修改其他软件使用的 OPENAI_API_KEY 或 OPENAI_BASE_URL。",
+      "先下载对应系统的一键配置脚本。脚本只在本机配置 Codex：写入接口地址，并把密钥保存为仅 Codex 读取的 QINGBOX_API_KEY。之后运行 Codex 时，密钥、对话和 Codex 读取的文件会发送给晴幼个人（QingBox），由对方的 api.qydw.men 接收。该地址不是 DeepSeek 或 OpenAI 的官方接口。脚本不会修改其他软件使用的 OPENAI_API_KEY 或 OPENAI_BASE_URL。",
     /**
      * 以后如果有图形安装包，把对应芯片的 url 从 null 改成真实下载地址。
      * 页面会优先展示安装包按钮，脚本仍保留为备用方式。

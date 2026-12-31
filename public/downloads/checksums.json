@@ -2,8 +2,8 @@
   "version": "1.0.0",
   "generatedFrom": "src/config/siteConfig.ts",
   "files": {
-    "qingbox-setup-win.bat": "bcc711c61fecaaa47fae0aca7fbd7bb8f4f3798cc64ec445e98d1aa032e0e2bd",
-    "qingbox-setup-mac.command": "338e554df6d41255bee9b86aea2e283ffadfa5eecc9db7c006c45008f457db34",
-    "qingbox-setup-linux.sh": "2ca9a922e6ffe66e4ee2b489ed39e7f88f990faa03bb730e27f930c8db8620e5"
+    "qingbox-setup-win.bat": "514531e351bf6722830087ccbc5a409b4a3f333589f1b405788a96cf5d1bd925",
+    "qingbox-setup-mac.command": "0212beb00b6cbeeae7cf83028d9d78da83bfbec553f27a257082699d40104a21",
+    "qingbox-setup-linux.sh": "2ffbea188ec0190a11bbb8001d522a6602d69b2e2d22fa2c7d268cc837e56b0b"
   }
 }

@@ -36,7 +36,7 @@ const faqs = [
   },
   {
     q: "一键脚本会改掉电脑上其他软件的 OpenAI 设置吗？",
-    a: `不会。脚本只写入 Codex 配置，并把密钥保存为 QINGBOX_API_KEY。它不会修改 OPENAI_API_KEY 或 OPENAI_BASE_URL。这个文档站不会收集密钥。之后运行 Codex 时，Codex 会把密钥、对话和它读取的文件发送到 ${siteConfig.apiBaseUrl}。${siteConfig.operatorNotice}这个地址是 QingBox 中转，不是 DeepSeek 或 OpenAI 的官方接口。`,
+    a: `不会。脚本只写入 Codex 配置，并把密钥保存为 QINGBOX_API_KEY。它不会修改 OPENAI_API_KEY 或 OPENAI_BASE_URL。之后运行 Codex 时，密钥、对话和 Codex 读取的文件会发送给${siteConfig.operatorName}，由 ${siteConfig.apiBaseUrl} 接收。这个地址不是 DeepSeek 或 OpenAI 的官方接口。`,
   },
 ];
 

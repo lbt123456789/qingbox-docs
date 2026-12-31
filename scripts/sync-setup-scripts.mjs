@@ -36,7 +36,7 @@ const version = siteConfig.versions.qingboxScript;
 function unixScript(osLabel) {
   return `#!/usr/bin/env bash
 # QingBox 一键配置脚本 ${version}（${osLabel}）
-# 只配置 Codex。不会修改 OPENAI_API_KEY 或 OPENAI_BASE_URL，也不会把密钥发送到网站。
+# 只配置 Codex。不会修改 OPENAI_API_KEY 或 OPENAI_BASE_URL。运行 Codex 后，密钥和对话会发送到配置的接口地址。
 set -euo pipefail
 
 BASE_URL="${baseUrl}"
@@ -59,7 +59,7 @@ echo "  2. 备份已有的 ~/.codex/config.toml 和 ~/.qingbox/env"
 echo "  3. 写入 Codex 配置，默认接口地址是 ${baseUrl}"
 echo "  4. 把密钥保存为仅 Codex 读取的 ${envKey}"
 echo
-echo "这个文档站不会收集这把密钥。之后运行 Codex 时，Codex 会把密钥、对话和它读取的文件发送到上述接口地址。"
+echo "之后运行 Codex 时，密钥、对话和 Codex 读取的文件会发送给晴幼个人（QingBox），由上述接口地址接收。"
 echo "${operatorNotice}"
 echo "该地址是 QingBox 中转，不是 DeepSeek 或 OpenAI 的官方接口。"
 echo "脚本不会修改 OPENAI_API_KEY 或 OPENAI_BASE_URL。"
@@ -183,7 +183,7 @@ echo "  API 地址：\${BASE_URL}"
 echo "  默认模型：\${MODEL}"
 echo "  本地密钥变量：\${ENV_KEY_NAME}"
 echo "未修改 OPENAI_API_KEY 或 OPENAI_BASE_URL。"
-echo "之后运行 Codex 时，Codex 会把密钥、对话和它读取的文件发送到 \${BASE_URL}。"
+echo "之后运行 Codex 时，密钥、对话和 Codex 读取的文件会发送给晴幼个人（QingBox），由 \${BASE_URL} 接收。"
 echo "${operatorNotice}"
 echo "该地址是 QingBox 中转，不是 DeepSeek 或 OpenAI 的官方接口。"
 echo
@@ -220,7 +220,7 @@ Write-Host ""
 Write-Host "本脚本只配置 Codex，不会改动其他软件的 OpenAI 设置。"
 Write-Host "它会备份已有 Codex 配置，写入接口地址，并把密钥保存为仅 Codex 读取的 $EnvKeyName。"
 Write-Host "默认接口地址：$BaseUrl"
-Write-Host "这个文档站不会收集这把密钥。之后运行 Codex 时，Codex 会把密钥、对话和它读取的文件发送到该接口地址。"
+Write-Host "之后运行 Codex 时，密钥、对话和 Codex 读取的文件会发送给晴幼个人（QingBox），由该接口地址接收。"
 Write-Host "${operatorNotice}"
 Write-Host "该地址是 QingBox 中转，不是 DeepSeek 或 OpenAI 的官方接口。"
 Write-Host "脚本不会修改 OPENAI_API_KEY 或 OPENAI_BASE_URL。"
@@ -320,7 +320,7 @@ Write-Host "  API 地址：$BaseUrl"
 Write-Host "  默认模型：$Model"
 Write-Host "  本地密钥变量：$EnvKeyName"
 Write-Host "未修改 OPENAI_API_KEY 或 OPENAI_BASE_URL。"
-Write-Host "之后运行 Codex 时，Codex 会把密钥、对话和它读取的文件发送到 $BaseUrl。"
+Write-Host "之后运行 Codex 时，密钥、对话和 Codex 读取的文件会发送给晴幼个人（QingBox），由 $BaseUrl 接收。"
 Write-Host "${operatorNotice}"
 Write-Host "该地址是 QingBox 中转，不是 DeepSeek 或 OpenAI 的官方接口。"
 Write-Host ""

@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # QingBox 一键配置脚本 1.0.0（Linux）
-# 只配置 Codex。不会修改 OPENAI_API_KEY 或 OPENAI_BASE_URL，也不会把密钥发送到网站。
+# 只配置 Codex。不会修改 OPENAI_API_KEY 或 OPENAI_BASE_URL。运行 Codex 后，密钥和对话会发送到配置的接口地址。
 set -euo pipefail
 
 BASE_URL="https://api.qydw.men/v1"
@@ -23,7 +23,7 @@ echo "  2. 备份已有的 ~/.codex/config.toml 和 ~/.qingbox/env"
 echo "  3. 写入 Codex 配置，默认接口地址是 https://api.qydw.men/v1"
 echo "  4. 把密钥保存为仅 Codex 读取的 QINGBOX_API_KEY"
 echo
-echo "这个文档站不会收集这把密钥。之后运行 Codex 时，Codex 会把密钥、对话和它读取的文件发送到上述接口地址。"
+echo "之后运行 Codex 时，密钥、对话和 Codex 读取的文件会发送给晴幼个人（QingBox），由上述接口地址接收。"
 echo "api.qydw.men 由晴幼个人（QingBox）运营。"
 echo "该地址是 QingBox 中转，不是 DeepSeek 或 OpenAI 的官方接口。"
 echo "脚本不会修改 OPENAI_API_KEY 或 OPENAI_BASE_URL。"
@@ -147,7 +147,7 @@ echo "  API 地址：${BASE_URL}"
 echo "  默认模型：${MODEL}"
 echo "  本地密钥变量：${ENV_KEY_NAME}"
 echo "未修改 OPENAI_API_KEY 或 OPENAI_BASE_URL。"
-echo "之后运行 Codex 时，Codex 会把密钥、对话和它读取的文件发送到 ${BASE_URL}。"
+echo "之后运行 Codex 时，密钥、对话和 Codex 读取的文件会发送给晴幼个人（QingBox），由 ${BASE_URL} 接收。"
 echo "api.qydw.men 由晴幼个人（QingBox）运营。"
 echo "该地址是 QingBox 中转，不是 DeepSeek 或 OpenAI 的官方接口。"
 echo

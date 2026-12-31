@@ -106,7 +106,7 @@ export function Tutorial() {
         <p>
           这一步把 QingBox 密钥和接口地址交给 Codex。推荐直接运行刚才下载的一键脚本。脚本会写入 Codex 配置，默认模型是
           <code> {siteConfig.defaultModel} </code>
-          。这个文档站不会收集密钥。脚本只设置 QINGBOX_API_KEY，不会修改其他软件使用的 OPENAI_API_KEY 或 OPENAI_BASE_URL。之后运行 Codex 时，Codex 会把密钥、对话和它读取的文件发送到下面的 QingBox 中转地址。{siteConfig.operatorNotice}该地址不是 DeepSeek 或 OpenAI 的官方接口。
+          。脚本只设置 QINGBOX_API_KEY，不会修改其他软件使用的 OPENAI_API_KEY 或 OPENAI_BASE_URL。之后运行 Codex 时，密钥、对话和 Codex 读取的文件会发送给{siteConfig.operatorName}，由下面的接口地址接收。该地址不是 DeepSeek 或 OpenAI 的官方接口。
         </p>
         <p>脚本会写入下面这些值。如果需要手动核对，可以直接复制：</p>
         <ul>
