@@ -451,6 +451,16 @@ h3 { margin: 0 0 8px; font-size: 1.15rem; }
 
 .featured-copy { flex: 1; min-width: 220px; }
 
+.relay-disclosure {
+  margin: 10px 0 0;
+  padding: 10px 12px;
+  border-radius: 12px;
+  background: #fff7ed;
+  border: 1px solid #f0d3a4;
+  color: #7c3f08;
+  font-size: 0.92rem;
+}
+
 .featured-top {
   display: flex;
   justify-content: space-between;
@@ -755,6 +765,7 @@ h3 { margin: 0 0 8px; font-size: 1.15rem; }
 
 .generator-head h4 { margin: 0 0 4px; }
 .generator-head p { margin: 0; color: var(--muted); }
+.generator-head .relay-disclosure { margin-top: 10px; color: #7c3f08; }
 
 .generator-field, .generator-models {
   display: block;

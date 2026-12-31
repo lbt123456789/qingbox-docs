@@ -108,7 +108,7 @@ export function Footer() {
           </p>
         ) : null}
         <p>{siteConfig.support.hours}</p>
-        <p>{siteConfig.operatorNotice}</p>
+        <p>{siteConfig.relayDisclosure}</p>
       </div>
       <p className="footer-note">
         本页提供安装说明和 QingBox 配置脚本。Codex、Claude Code、DeepSeek、千问等名称与软件归各自权利人所有。请只从本页列出的官方渠道下载第三方软件。

@@ -57,6 +57,7 @@ export function FeaturedDownload() {
             <span className="badge">{siteConfig.qingboxTool.badge}</span>
           </div>
           <p>{siteConfig.qingboxTool.summary}</p>
+          <p className="relay-disclosure">{siteConfig.relayDisclosure}</p>
         </div>
         <div className="os-switch" role="tablist" aria-label="选择操作系统">
           {osOrder.map((item) => (

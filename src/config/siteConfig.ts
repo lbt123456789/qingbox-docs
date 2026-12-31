@@ -65,6 +65,8 @@ export const siteConfig = {
   /** 页面和配置脚本里写明的接口运营方。 */
   operatorName: "晴幼个人（QingBox）",
   operatorNotice: "api.qydw.men 由晴幼个人（QingBox）运营。",
+  relayDisclosure:
+    "配置完成后，API 密钥、对话和 Codex 读取的文件会发送到 api.qydw.men，并由该地址中转。api.qydw.men 由晴幼个人（QingBox）运营。",
 
   /** 一键脚本默认写入的模型名。以后后台模型名变了，只改这里。 */
   defaultModel: "deepseek-chat",
