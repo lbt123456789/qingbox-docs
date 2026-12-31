@@ -20,8 +20,12 @@ Write-Host " QingBox 一键配置工具  v1.0.0"
 Write-Host " 系统：Windows"
 Write-Host "========================================"
 Write-Host ""
-Write-Host "本脚本会询问 QingBox API Key，并在本机写入 Codex 配置。"
-Write-Host "密钥不会上传到网站。还没有密钥？请先打开：$ConsoleUrl"
+Write-Host "本脚本只配置 Codex，不会改动其他软件的 OpenAI 设置。"
+Write-Host "它会备份已有 Codex 配置，写入接口地址，并把密钥保存为仅 Codex 读取的 $EnvKeyName。"
+Write-Host "默认接口地址：$BaseUrl"
+Write-Host "网站不会收到这把密钥。之后运行 Codex 时，Codex 会把密钥发送到该接口地址。"
+Write-Host "脚本不会修改 OPENAI_API_KEY 或 OPENAI_BASE_URL。"
+Write-Host "还没有密钥？请先打开：$ConsoleUrl"
 Write-Host ""
 
 $arch = $env:PROCESSOR_ARCHITECTURE
@@ -62,6 +66,9 @@ if ([string]::IsNullOrWhiteSpace($apiKey)) {
 
 $tail = if ($apiKey.Length -ge 4) { $apiKey.Substring($apiKey.Length - 4) } else { "****" }
 Write-Host ("已读取密钥，长度 {0}，末尾 {1}。" -f $apiKey.Length, $tail)
+Write-Host "即将写入 Codex 配置，并把密钥保存为用户环境变量 $EnvKeyName。"
+Write-Host "接口地址：$BaseUrl"
+Write-Host "不会修改 OPENAI_API_KEY 或 OPENAI_BASE_URL。"
 $confirm = Read-Host "确认写入本机配置？[Y/n]"
 if ($confirm -match "^[nN]") {
   Write-Host "已取消，没有修改任何文件。"
@@ -94,15 +101,27 @@ wire_api = "$WireApi"
 $utf8 = New-Object System.Text.UTF8Encoding $false
 [System.IO.File]::WriteAllText($configFile, $config.Replace("`r`n", "`n") + "`n", $utf8)
 
+$qingboxDir = Join-Path $env:USERPROFILE ".qingbox"
+New-Item -ItemType Directory -Force -Path $qingboxDir | Out-Null
+$existingKey = [Environment]::GetEnvironmentVariable($EnvKeyName, "User")
+if (-not [string]::IsNullOrEmpty($existingKey)) {
+  $stamp = Get-Date -Format "yyyyMMddHHmmss"
+  $keyBackup = Join-Path $qingboxDir "env-backup-$stamp.txt"
+  $utf8Backup = New-Object System.Text.UTF8Encoding $false
+  [System.IO.File]::WriteAllText($keyBackup, "$EnvKeyName=$existingKey`n", $utf8Backup)
+  Write-Host "已备份原有 $EnvKeyName 到：$keyBackup"
+}
+
 [Environment]::SetEnvironmentVariable($EnvKeyName, $apiKey, "User")
-[Environment]::SetEnvironmentVariable("OPENAI_API_KEY", $apiKey, "User")
-[Environment]::SetEnvironmentVariable("OPENAI_BASE_URL", $BaseUrl, "User")
 
 Write-Host ""
 Write-Host "配置完成。"
 Write-Host "  Codex 配置：$configFile"
 Write-Host "  API 地址：$BaseUrl"
 Write-Host "  默认模型：$Model"
+Write-Host "  本地密钥变量：$EnvKeyName"
+Write-Host "未修改 OPENAI_API_KEY 或 OPENAI_BASE_URL。"
+Write-Host "之后运行 Codex 时，Codex 会把密钥发送到 $BaseUrl。"
 Write-Host ""
 Write-Host "请关闭当前窗口，再打开一个新的终端，然后运行："
 Write-Host "  codex"

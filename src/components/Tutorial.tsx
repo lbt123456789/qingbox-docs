@@ -33,7 +33,7 @@ export function Tutorial() {
       <article className="step-article" id="step-1">
         <h3>1. 下载工具</h3>
         <p>
-          先下载 QingBox 一键配置脚本。它负责把密钥和接口地址写进本机，后面安装 Codex 时会用到。
+          先下载 QingBox 一键配置脚本。它只在本机为 Codex 写入接口地址，并把密钥保存为 QINGBOX_API_KEY，后面安装 Codex 时会用到。
           如果你更习惯图形界面，可以同时下载 Codex 桌面端。
         </p>
         <ol>
@@ -104,8 +104,9 @@ export function Tutorial() {
       <article className="step-article" id="step-5">
         <h3>5. 配置接入 DeepSeek</h3>
         <p>
-          这一步把 QingBox 密钥和接口地址交给客户端。推荐直接运行刚才下载的一键脚本。脚本会写入 Codex 配置，默认模型是
-          <code> {siteConfig.defaultModel} </code>。
+          这一步把 QingBox 密钥和接口地址交给 Codex。推荐直接运行刚才下载的一键脚本。脚本会写入 Codex 配置，默认模型是
+          <code> {siteConfig.defaultModel} </code>
+          。网站不会收到密钥。脚本只设置 QINGBOX_API_KEY，不会修改其他软件使用的 OPENAI_API_KEY 或 OPENAI_BASE_URL。之后运行 Codex 时，Codex 会把密钥发送到下面的接口地址。
         </p>
         <p>脚本会写入下面这些值。如果需要手动核对，可以直接复制：</p>
         <ul>

@@ -34,6 +34,10 @@ const faqs = [
     q: "密钥可以发给别人帮我配置吗？",
     a: "不可以。拿到密钥的人可以消耗你的额度。请只在自己的电脑上输入。如果不小心泄露，立即到中转站后台作废旧密钥并创建新密钥。",
   },
+  {
+    q: "一键脚本会改掉电脑上其他软件的 OpenAI 设置吗？",
+    a: `不会。脚本只写入 Codex 配置，并把密钥保存为 QINGBOX_API_KEY。它不会修改 OPENAI_API_KEY 或 OPENAI_BASE_URL。网站不会收到密钥。之后运行 Codex 时，Codex 会把密钥发送到 ${siteConfig.apiBaseUrl}。`,
+  },
 ];
 
 export function Faq() {

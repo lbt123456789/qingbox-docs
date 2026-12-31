@@ -45,7 +45,7 @@ npm run sync-scripts
 - `public/downloads/qingbox-setup-linux.sh`
 - `public/downloads/checksums.json`
 
-这些脚本只在用户自己的电脑上询问 API Key，并写入 Codex 配置，不会把密钥发回网站。
+这些脚本只在用户自己的电脑上询问 API Key，并写入 Codex 配置和 `QINGBOX_API_KEY`。它们不会修改 `OPENAI_API_KEY` 或 `OPENAI_BASE_URL`，也不会把密钥发回网站。之后运行 Codex 时，Codex 会把密钥发送到配置中的接口地址。
 
 ## 页面结构
 

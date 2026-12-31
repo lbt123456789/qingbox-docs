@@ -115,7 +115,7 @@ export const siteConfig = {
     title: "下载 QingBox 一键配置工具",
     badge: "推荐先安装",
     summary:
-      "先下载对应系统的一键配置脚本。脚本会在本机询问 QingBox API Key，并写好 Codex 与 OpenAI 兼容接口地址，不会把密钥上传到网站。",
+      "先下载对应系统的一键配置脚本。脚本只在本机配置 Codex：写入接口地址，并把密钥保存为仅 Codex 读取的 QINGBOX_API_KEY。网站不会收到密钥。之后运行 Codex 时，请求会发到下方写明的接口地址。脚本不会修改其他软件使用的 OPENAI_API_KEY 或 OPENAI_BASE_URL。",
     /**
      * 以后如果有图形安装包，把对应芯片的 url 从 null 改成真实下载地址。
      * 页面会优先展示安装包按钮，脚本仍保留为备用方式。

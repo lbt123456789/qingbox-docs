@@ -35,7 +35,7 @@ const version = siteConfig.versions.qingboxScript;
 function unixScript(osLabel) {
   return `#!/usr/bin/env bash
 # QingBox 一键配置脚本 ${version}（${osLabel}）
-# 只在本机写入 Codex 配置和用户环境变量，不会把密钥发送到网站。
+# 只配置 Codex。不会修改 OPENAI_API_KEY 或 OPENAI_BASE_URL，也不会把密钥发送到网站。
 set -euo pipefail
 
 BASE_URL="${baseUrl}"
@@ -51,12 +51,15 @@ echo " QingBox 一键配置工具  v${version}"
 echo " 系统：${osLabel}"
 echo "========================================"
 echo
-echo "本脚本会："
+echo "本脚本只配置 Codex，不会改动其他软件的 OpenAI 设置。"
+echo "它会："
 echo "  1. 询问你的 QingBox API Key"
-echo "  2. 备份已有的 ~/.codex/config.toml"
-echo "  3. 写入 Codex 供应商和 OpenAI 兼容接口地址"
+echo "  2. 备份已有的 ~/.codex/config.toml 和 ~/.qingbox/env"
+echo "  3. 写入 Codex 配置，默认接口地址是 ${baseUrl}"
+echo "  4. 把密钥保存为仅 Codex 读取的 ${envKey}"
 echo
-echo "密钥只保存在你自己的电脑上。"
+echo "网站不会收到这把密钥。之后运行 Codex 时，Codex 会把密钥发送到上述接口地址。"
+echo "脚本不会修改 OPENAI_API_KEY 或 OPENAI_BASE_URL。"
 echo "还没有密钥？请先打开中转站后台：${consoleUrl}"
 echo
 
@@ -94,6 +97,11 @@ fi
 KEY_LEN=\${#API_KEY}
 KEY_TAIL="\${API_KEY: -4}"
 echo "已读取密钥，长度 \${KEY_LEN}，末尾 \${KEY_TAIL}。"
+echo "即将写入："
+echo "  Codex 配置：\${CODEX_HOME:-$HOME/.codex}/config.toml"
+echo "  接口地址：\${BASE_URL}"
+echo "  本地密钥变量：\${ENV_KEY_NAME}"
+echo "不会修改 OPENAI_API_KEY 或 OPENAI_BASE_URL。"
 printf "确认写入本机配置？[Y/n] "
 read -r CONFIRM || true
 case "\${CONFIRM}" in
@@ -127,14 +135,19 @@ wire_api = "\${WIRE_API}"
 EOF
 
 # 密钥单独保存在仅本人可读写的文件中，避免写进 config.toml。
-# 单引号需要转义，避免密钥里的特殊字符破坏本地环境文件。
+# 只设置 QINGBOX_API_KEY，避免覆盖其他软件正在使用的 OpenAI 环境变量。
+if [ -f "\${QINGBOX_DIR}/env" ]; then
+  ENV_BACKUP="\${QINGBOX_DIR}/env.bak.$(date +%Y%m%d%H%M%S)"
+  cp "\${QINGBOX_DIR}/env" "\${ENV_BACKUP}"
+  chmod 600 "\${ENV_BACKUP}"
+  echo "已备份原密钥文件：\${ENV_BACKUP}"
+fi
 ESCAPED_KEY=\${API_KEY//\\'/\\'\\\\\\'\\'}
 umask 077
 cat > "\${QINGBOX_DIR}/env" <<EOF
 # QingBox 本地环境。不要把这个文件发给别人。
+# 只给 Codex 使用，不会改写 OPENAI_API_KEY 或 OPENAI_BASE_URL。
 export \${ENV_KEY_NAME}='\${ESCAPED_KEY}'
-export OPENAI_API_KEY='\${ESCAPED_KEY}'
-export OPENAI_BASE_URL='\${BASE_URL}'
 EOF
 chmod 600 "\${QINGBOX_DIR}/env"
 
@@ -143,10 +156,14 @@ append_source_line() {
   local line='[ -f "$HOME/.qingbox/env" ] && . "$HOME/.qingbox/env"'
   if [ ! -f "\${rc_file}" ]; then
     printf '%s\\n' "\${line}" > "\${rc_file}"
+    echo "已写入 shell 配置：\${rc_file}"
     return
   fi
   if ! grep -F '. "$HOME/.qingbox/env"' "\${rc_file}" >/dev/null 2>&1; then
+    RC_BACKUP="\${rc_file}.qingbox.bak.$(date +%Y%m%d%H%M%S)"
+    cp "\${rc_file}" "\${RC_BACKUP}"
     printf '\\n%s\\n' "\${line}" >> "\${rc_file}"
+    echo "已备份并更新 shell 配置：\${rc_file}"
   fi
 }
 
@@ -161,6 +178,9 @@ echo "配置完成。"
 echo "  Codex 配置：\${CONFIG_FILE}"
 echo "  API 地址：\${BASE_URL}"
 echo "  默认模型：\${MODEL}"
+echo "  本地密钥变量：\${ENV_KEY_NAME}"
+echo "未修改 OPENAI_API_KEY 或 OPENAI_BASE_URL。"
+echo "之后运行 Codex 时，Codex 会把密钥发送到 \${BASE_URL}。"
 echo
 echo "请关闭当前终端，再打开一个新终端，然后运行："
 echo "  codex"
@@ -192,8 +212,12 @@ Write-Host " QingBox 一键配置工具  v${version}"
 Write-Host " 系统：Windows"
 Write-Host "========================================"
 Write-Host ""
-Write-Host "本脚本会询问 QingBox API Key，并在本机写入 Codex 配置。"
-Write-Host "密钥不会上传到网站。还没有密钥？请先打开：$ConsoleUrl"
+Write-Host "本脚本只配置 Codex，不会改动其他软件的 OpenAI 设置。"
+Write-Host "它会备份已有 Codex 配置，写入接口地址，并把密钥保存为仅 Codex 读取的 $EnvKeyName。"
+Write-Host "默认接口地址：$BaseUrl"
+Write-Host "网站不会收到这把密钥。之后运行 Codex 时，Codex 会把密钥发送到该接口地址。"
+Write-Host "脚本不会修改 OPENAI_API_KEY 或 OPENAI_BASE_URL。"
+Write-Host "还没有密钥？请先打开：$ConsoleUrl"
 Write-Host ""
 
 $arch = $env:PROCESSOR_ARCHITECTURE
@@ -234,6 +258,9 @@ if ([string]::IsNullOrWhiteSpace($apiKey)) {
 
 $tail = if ($apiKey.Length -ge 4) { $apiKey.Substring($apiKey.Length - 4) } else { "****" }
 Write-Host ("已读取密钥，长度 {0}，末尾 {1}。" -f $apiKey.Length, $tail)
+Write-Host "即将写入 Codex 配置，并把密钥保存为用户环境变量 $EnvKeyName。"
+Write-Host "接口地址：$BaseUrl"
+Write-Host "不会修改 OPENAI_API_KEY 或 OPENAI_BASE_URL。"
 $confirm = Read-Host "确认写入本机配置？[Y/n]"
 if ($confirm -match "^[nN]") {
   Write-Host "已取消，没有修改任何文件。"
@@ -266,15 +293,27 @@ wire_api = "$WireApi"
 $utf8 = New-Object System.Text.UTF8Encoding $false
 [System.IO.File]::WriteAllText($configFile, $config.Replace("\`r\`n", "\`n") + "\`n", $utf8)
 
+$qingboxDir = Join-Path $env:USERPROFILE ".qingbox"
+New-Item -ItemType Directory -Force -Path $qingboxDir | Out-Null
+$existingKey = [Environment]::GetEnvironmentVariable($EnvKeyName, "User")
+if (-not [string]::IsNullOrEmpty($existingKey)) {
+  $stamp = Get-Date -Format "yyyyMMddHHmmss"
+  $keyBackup = Join-Path $qingboxDir "env-backup-$stamp.txt"
+  $utf8Backup = New-Object System.Text.UTF8Encoding $false
+  [System.IO.File]::WriteAllText($keyBackup, "$EnvKeyName=$existingKey\`n", $utf8Backup)
+  Write-Host "已备份原有 $EnvKeyName 到：$keyBackup"
+}
+
 [Environment]::SetEnvironmentVariable($EnvKeyName, $apiKey, "User")
-[Environment]::SetEnvironmentVariable("OPENAI_API_KEY", $apiKey, "User")
-[Environment]::SetEnvironmentVariable("OPENAI_BASE_URL", $BaseUrl, "User")
 
 Write-Host ""
 Write-Host "配置完成。"
 Write-Host "  Codex 配置：$configFile"
 Write-Host "  API 地址：$BaseUrl"
 Write-Host "  默认模型：$Model"
+Write-Host "  本地密钥变量：$EnvKeyName"
+Write-Host "未修改 OPENAI_API_KEY 或 OPENAI_BASE_URL。"
+Write-Host "之后运行 Codex 时，Codex 会把密钥发送到 $BaseUrl。"
 Write-Host ""
 Write-Host "请关闭当前窗口，再打开一个新的终端，然后运行："
 Write-Host "  codex"

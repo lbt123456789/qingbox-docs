@@ -56,6 +56,12 @@ export const faqSearchItems: SearchItem[] = [
     hint: "常见问题 · 密钥",
     keywords: "密钥 泄露 安全",
   },
+  {
+    id: "faq-8",
+    label: "一键脚本会改掉电脑上其他软件的 OpenAI 设置吗？",
+    hint: "常见问题 · 配置",
+    keywords: "脚本 openai 环境变量 qingbox_api_key 配置",
+  },
 ];
 
 export const searchIndex: SearchItem[] = [

@@ -44,17 +44,9 @@ export function ConfigGenerator() {
   const envSnippet = useMemo(() => {
     const key = trimmedKey || "在上方粘贴你的 QingBox API Key";
     if (os === "windows") {
-      return [
-        `setx ${siteConfig.envKeyName} ${windowsQuote(key)}`,
-        `setx OPENAI_API_KEY ${windowsQuote(key)}`,
-        `setx OPENAI_BASE_URL ${windowsQuote(siteConfig.apiBaseUrl)}`,
-      ].join("\n");
+      return `setx ${siteConfig.envKeyName} ${windowsQuote(key)}`;
     }
-    return [
-      `export ${siteConfig.envKeyName}=${shellSingleQuote(key)}`,
-      `export OPENAI_API_KEY=${shellSingleQuote(key)}`,
-      `export OPENAI_BASE_URL=${shellSingleQuote(siteConfig.apiBaseUrl)}`,
-    ].join("\n");
+    return `export ${siteConfig.envKeyName}=${shellSingleQuote(key)}`;
   }, [os, trimmedKey]);
 
   return (
@@ -63,7 +55,7 @@ export function ConfigGenerator() {
         <img src="/brand/qingbox-logo-128.png" alt="" width={36} height={36} />
         <div>
           <h4 id="generator-title">Codex 配置一键生成器</h4>
-          <p>粘贴密钥并选择模型后，下面会立刻生成可复制的配置。仅在当前浏览器本地生成，不会上传到任何服务器。</p>
+          <p>粘贴密钥并选择模型后，下面会立刻生成可复制的配置。仅在当前浏览器本地生成，不会上传到任何服务器。环境变量只设置 QINGBOX_API_KEY，供 Codex 读取，不会改写其他软件使用的 OPENAI_API_KEY。之后运行 Codex 时，请求会发到配置里写明的接口地址。</p>
         </div>
       </div>
 
@@ -128,7 +120,7 @@ export function ConfigGenerator() {
           <CopyButton text={envSnippet} label="复制环境变量" />
         </div>
         <pre>{envSnippet}</pre>
-        {!trimmedKey && <p className="muted">先粘贴密钥，环境变量片段才会写入真实 Key。配置文件本身不保存密钥。</p>}
+        {!trimmedKey && <p className="muted">先粘贴密钥，环境变量片段才会写入真实 Key。配置文件本身不保存密钥，也不会改写 OPENAI_API_KEY。</p>}
       </div>
     </section>
   );
