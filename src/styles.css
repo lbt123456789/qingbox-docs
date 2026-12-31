@@ -118,7 +118,16 @@ code {
   max-width: 280px;
 }
 
-.logo-mark { width: 36px; height: 36px; flex: none; }
+.logo-mark {
+  width: 40px;
+  height: 40px;
+  flex: none;
+  border-radius: 12px;
+  border: 1px solid #e3eee8;
+  background: #fff;
+  box-shadow: 0 6px 16px rgba(15, 122, 98, 0.12);
+  object-fit: cover;
+}
 
 .header-nav {
   display: flex;
@@ -136,7 +145,7 @@ code {
 
 .header-nav a:hover { background: var(--emerald-soft); color: var(--emerald-dark); }
 
-.search { position: relative; width: min(240px, 28vw); }
+.search { position: relative; width: min(280px, 30vw); }
 
 .search input {
   width: 100%;
@@ -445,16 +454,24 @@ h3 { margin: 0 0 8px; font-size: 1.15rem; }
 }
 
 .spark {
-  width: 34px;
-  height: 34px;
-  border-radius: 10px;
+  width: 38px;
+  height: 38px;
+  border-radius: 12px;
   display: grid;
   place-items: center;
-  color: var(--gold-deep);
-  background: var(--gold-soft);
+  background: white;
+  border: 1px solid #ead9b0;
+  box-shadow: 0 4px 12px rgba(154, 116, 40, 0.12);
+  overflow: hidden;
 }
 
-.spark svg { width: 18px; height: 18px; }
+.spark .logo-mark {
+  width: 34px;
+  height: 34px;
+  border: 0;
+  box-shadow: none;
+  border-radius: 10px;
+}
 
 .badge {
   display: inline-flex;
@@ -664,7 +681,149 @@ h3 { margin: 0 0 8px; font-size: 1.15rem; }
   padding: 6px 10px;
   cursor: pointer;
   flex: none;
+  transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease;
 }
+
+.copy-btn.is-copied {
+  background: var(--emerald);
+  border-color: var(--emerald);
+  color: white;
+}
+
+.chip-guide {
+  margin-top: 14px;
+  padding: 12px 14px;
+  border-radius: 14px;
+  background: #f7fbf9;
+  border: 1px solid #dceae4;
+}
+
+.chip-guide strong { display: block; margin-bottom: 6px; }
+.chip-guide ol { margin: 0; padding-left: 18px; color: #3d4f4b; }
+.chip-guide li { margin: 4px 0; }
+
+.generator {
+  margin: 16px 0;
+  padding: 16px;
+  border: 1px solid #d7e8e0;
+  border-radius: 16px;
+  background: linear-gradient(180deg, #f8fcfa 0%, #ffffff 48%);
+}
+
+.generator-head {
+  display: flex;
+  gap: 10px;
+  align-items: flex-start;
+}
+
+.generator-head img {
+  width: 36px;
+  height: 36px;
+  border-radius: 10px;
+  border: 1px solid #e3eee8;
+}
+
+.generator-head h4 { margin: 0 0 4px; }
+.generator-head p { margin: 0; color: var(--muted); }
+
+.generator-field, .generator-models {
+  display: block;
+  margin-top: 14px;
+  border: 0;
+  padding: 0;
+}
+
+.generator-field span, .generator-models legend {
+  display: block;
+  font-weight: 700;
+  margin-bottom: 6px;
+}
+
+.generator-key { display: flex; gap: 8px; }
+
+.generator-key input {
+  flex: 1;
+  min-width: 0;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 10px 12px;
+  background: white;
+}
+
+.model-row {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.snippet {
+  margin-top: 12px;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  overflow: hidden;
+  background: white;
+}
+
+.snippet-head {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  padding: 10px 12px;
+  background: #f6f8f7;
+}
+
+.snippet-head span { color: var(--muted); font-size: 0.82rem; }
+
+.snippet pre {
+  margin: 0;
+  padding: 12px;
+  overflow-x: auto;
+  white-space: pre-wrap;
+  word-break: break-word;
+  font-size: 0.86rem;
+}
+
+.sidebar-search input {
+  width: 100%;
+  margin-top: 12px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  padding: 8px 12px;
+  background: white;
+}
+
+.sidebar-results {
+  list-style: none;
+  margin: 8px 0 0;
+  padding: 0;
+}
+
+.sidebar-results button {
+  width: 100%;
+  text-align: left;
+  border: 0;
+  background: transparent;
+  padding: 6px 4px;
+  cursor: pointer;
+  color: var(--emerald-dark);
+}
+
+.footer-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.footer-brand img {
+  width: 28px;
+  height: 28px;
+  border-radius: 8px;
+  border: 1px solid #e3eee8;
+}
+
+.faq-item, .generator { scroll-margin-top: 150px; }
 
 .step-article { padding: 20px; margin-bottom: 14px; scroll-margin-top: 150px; }
 .hero, .featured, .clients, .tutorial, .faq, .step-article { scroll-margin-top: 150px; }
@@ -740,7 +899,7 @@ h3 { margin: 0 0 8px; font-size: 1.15rem; }
   }
   .sidebar.is-open { transform: translateX(0); }
   .featured-top, .download-actions { flex-direction: column; align-items: stretch; }
-  .chip-row { grid-template-columns: 1fr; }
+  .chip-row, .model-row { grid-template-columns: 1fr; }
   .os-switch button { flex: 1; min-width: 0; }
 }
 

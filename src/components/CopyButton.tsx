@@ -12,7 +12,7 @@ export function CopyButton({ text, label = "复制" }: { text: string; label?: s
   }
 
   return (
-    <button type="button" className="copy-btn" onClick={onCopy}>
+    <button type="button" className={copied ? "copy-btn is-copied" : "copy-btn"} onClick={onCopy}>
       {copied ? "已复制" : label}
     </button>
   );

@@ -65,6 +65,13 @@ export const siteConfig = {
   /** 一键脚本默认写入的模型名。以后后台模型名变了，只改这里。 */
   defaultModel: "deepseek-chat",
 
+  /** 配置生成器里给新手选择的模型。名称必须与中转站后台一致。 */
+  modelChoices: [
+    { id: "deepseek-chat", label: "deepseek-chat", hint: "日常对话和编程，默认推荐" },
+    { id: "deepseek-reasoner", label: "deepseek-reasoner", hint: "需要更强推理时再选" },
+    { id: "gpt-5-codex", label: "gpt-5-codex", hint: "仅当后台已经开通这个模型时选择" },
+  ],
+
   /** 文档里给千问准备的示例模型名，可按后台实际名称修改。 */
   qwenModel: "qwen-plus",
 

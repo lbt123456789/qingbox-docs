@@ -1,18 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from "react";
-import { navLinks, setupSteps, siteConfig } from "../config/siteConfig";
+import { navLinks, siteConfig } from "../config/siteConfig";
+import { filterSearch, jumpToSearchResult } from "../content/searchIndex";
 import { LogoMark } from "./icons";
-
-const jumpItems = [
-  { id: "quick-start", label: "快速开始", hint: "从下载工具开始" },
-  { id: "download", label: "软件下载", hint: "QingBox 脚本与常用客户端" },
-  { id: "clients", label: "常用 AI 软件", hint: "Codex CLI、Codex 桌面端、Claude Code" },
-  ...setupSteps.map((step) => ({
-    id: step.id,
-    label: `${step.index}. ${step.title}`,
-    hint: "接入教程",
-  })),
-  { id: "faq", label: "常见问题", hint: "安装失败与调用报错" },
-];
 
 export function Header({
   onOpenMenu,
@@ -22,16 +11,7 @@ export function Header({
   const [query, setQuery] = useState("");
   const [open, setOpen] = useState(false);
   const boxRef = useRef<HTMLDivElement>(null);
-
-  const results = useMemo(() => {
-    const keyword = query.trim().toLowerCase();
-    if (!keyword) return jumpItems;
-    return jumpItems.filter(
-      (item) =>
-        item.label.toLowerCase().includes(keyword) ||
-        item.hint.toLowerCase().includes(keyword),
-    );
-  }, [query]);
+  const results = useMemo(() => filterSearch(query), [query]);
 
   useEffect(() => {
     function onKey(event: KeyboardEvent) {
@@ -58,8 +38,7 @@ export function Header({
   function jump(id: string) {
     setOpen(false);
     setQuery("");
-    document.getElementById(id)?.scrollIntoView({ behavior: "smooth", block: "start" });
-    history.replaceState(null, "", `#${id}`);
+    jumpToSearchResult(id);
   }
 
   return (
@@ -94,11 +73,17 @@ export function Header({
           <input
             id="site-search"
             value={query}
-            placeholder="搜索步骤或问题"
+            placeholder="搜索密钥、报错"
             onFocus={() => setOpen(true)}
             onChange={(event) => {
               setQuery(event.target.value);
               setOpen(true);
+            }}
+            onKeyDown={(event) => {
+              if (event.key === "Enter" && results[0]) {
+                event.preventDefault();
+                jump(results[0].id);
+              }
             }}
           />
           <kbd>Ctrl K</kbd>
@@ -106,7 +91,7 @@ export function Header({
             <ul className="search-panel" role="listbox">
               {results.length === 0 && <li className="search-empty">没有找到相关内容</li>}
               {results.map((item) => (
-                <li key={item.id}>
+                <li key={`${item.id}-${item.label}`}>
                   <button type="button" onClick={() => jump(item.id)}>
                     <strong>{item.label}</strong>
                     <span>{item.hint}</span>

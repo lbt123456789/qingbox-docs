@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { siteConfig } from "../config/siteConfig";
 
 const faqs = [
@@ -39,6 +39,18 @@ const faqs = [
 export function Faq() {
   const [open, setOpen] = useState<number | null>(0);
 
+  useEffect(() => {
+    function onOpen(event: Event) {
+      const detail = (event as CustomEvent<number | null>).detail;
+      if (typeof detail === "number") setOpen(detail);
+    }
+    window.addEventListener("qingbox-open-faq", onOpen);
+    const hash = window.location.hash.replace("#", "");
+    const match = /^faq-(\d+)$/.exec(hash);
+    if (match) setOpen(Number(match[1]));
+    return () => window.removeEventListener("qingbox-open-faq", onOpen);
+  }, []);
+
   return (
     <section className="faq" id="faq" aria-labelledby="faq-title">
       <div className="section-heading">
@@ -50,7 +62,7 @@ export function Faq() {
         {faqs.map((item, index) => {
           const expanded = open === index;
           return (
-            <div key={item.q} className={`faq-item ${expanded ? "is-open" : ""}`}>
+            <div key={item.q} id={`faq-${index}`} className={`faq-item ${expanded ? "is-open" : ""}`}>
               <button
                 type="button"
                 aria-expanded={expanded}
@@ -72,7 +84,8 @@ export function Footer() {
   return (
     <footer className="site-footer">
       <div>
-        <strong>
+        <strong className="footer-brand">
+          <img src="/brand/qingbox-logo-128.png" alt="" width={28} height={28} />
           {siteConfig.brandName} · {siteConfig.brandChinese}
         </strong>
         <p>{siteConfig.brandSubtitle}</p>

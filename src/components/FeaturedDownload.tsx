@@ -4,7 +4,8 @@ import {
   siteConfig,
   type OsId,
 } from "../config/siteConfig";
-import { OsIcon, SparkIcon } from "./icons";
+import { ChipGuide } from "./ChipGuide";
+import { LogoMark, OsIcon } from "./icons";
 
 interface Checksums {
   files: Record<string, string>;
@@ -50,7 +51,7 @@ export function FeaturedDownload() {
         <div className="featured-copy">
           <div className="featured-title-row">
             <span className="spark">
-              <SparkIcon />
+              <LogoMark size={34} />
             </span>
             <h2 id="download-title">{siteConfig.qingboxTool.title}</h2>
             <span className="badge">{siteConfig.qingboxTool.badge}</span>
@@ -98,14 +99,7 @@ export function FeaturedDownload() {
             ))}
           </div>
 
-          <details className="help-details">
-            <summary>如何确认自己的芯片类型</summary>
-            <ol>
-              {siteConfig.chipCheck[os].map((line) => (
-                <li key={line}>{line}</li>
-              ))}
-            </ol>
-          </details>
+          <ChipGuide os={os} />
 
           {chip && script && (
             <div className="download-actions">

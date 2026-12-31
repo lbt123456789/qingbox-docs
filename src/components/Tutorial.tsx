@@ -1,5 +1,6 @@
 import type { ReactNode } from "react";
 import { siteConfig, verifyPrompt } from "../config/siteConfig";
+import { ConfigGenerator } from "./ConfigGenerator";
 import { CommandBlock, CopyButton } from "./CopyButton";
 
 function DoneMark({ children }: { children: string }) {
@@ -118,6 +119,7 @@ export function Tutorial() {
             <CopyButton text={siteConfig.defaultModel} label="复制模型名" />
           </li>
         </ul>
+        <ConfigGenerator />
         <p>配置完成后，Codex 会通过 QingBox 调用 DeepSeek。不要再去寻找一个单独的 DeepSeek 安装程序。</p>
         <DoneMark>Codex 配置文件已经生成，并且接口地址、模型和密钥都已写好。</DoneMark>
         <FixMark>

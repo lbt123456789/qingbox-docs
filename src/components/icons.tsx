@@ -1,19 +1,14 @@
 import type { OsId } from "../config/siteConfig";
 
-export function LogoMark() {
+export function LogoMark({ size = 40 }: { size?: number }) {
   return (
-    <svg className="logo-mark" viewBox="0 0 64 64" aria-hidden="true">
-      <rect width="64" height="64" rx="16" fill="#0f7a62" />
-      <rect x="14" y="22" width="36" height="26" rx="6" fill="#f7fbf8" />
-      <path
-        d="M20 22c0-7 5.2-12 12-12s12 5 12 12"
-        fill="none"
-        stroke="#f3d48a"
-        strokeWidth="4"
-        strokeLinecap="round"
-      />
-      <circle cx="32" cy="35" r="5" fill="#0f7a62" />
-    </svg>
+    <img
+      className="logo-mark"
+      src="/brand/qingbox-logo-128.png"
+      alt=""
+      width={size}
+      height={size}
+    />
   );
 }
 
@@ -45,13 +40,3 @@ export function OsIcon({ os }: { os: OsId }) {
   );
 }
 
-export function SparkIcon() {
-  return (
-    <svg viewBox="0 0 24 24" aria-hidden="true">
-      <path
-        fill="currentColor"
-        d="M12 2.4 13.7 8l5.7 1.6-5.7 1.7L12 17l-1.7-5.7L4.6 9.6 10.3 8 12 2.4Zm7.2 11.2.8 2.5 2.5.8-2.5.8-.8 2.5-.8-2.5-2.5-.8 2.5-.8.8-2.5ZM5.2 14.2l.7 2.1 2.1.7-2.1.7-.7 2.1-.7-2.1-2.1-.7 2.1-.7.7-2.1Z"
-      />
-    </svg>
-  );
-}

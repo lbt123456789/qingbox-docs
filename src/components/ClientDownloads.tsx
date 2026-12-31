@@ -5,6 +5,7 @@ import {
   type ClientId,
   type OsId,
 } from "../config/siteConfig";
+import { ChipGuide } from "./ChipGuide";
 import { CommandBlock } from "./CopyButton";
 import { OsIcon } from "./icons";
 
@@ -109,6 +110,8 @@ export function ClientDownloads() {
               </button>
             ))}
           </div>
+
+          <ChipGuide os={os} />
 
           <div className="download-list">
             {selectedChip.downloads.map((item) => (
