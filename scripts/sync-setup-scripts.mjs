@@ -168,10 +168,7 @@ echo
 echo "第一次验证时，请粘贴下面这句话："
 echo "  请用中文回复“连接成功”，不要读取、修改文件，也不要执行命令。"
 echo
-echo "如果使用 Cherry Studio，请在软件里新建供应商，并填写："
-echo "  API 地址：\${BASE_URL}"
-echo "  模型：\${MODEL}"
-echo "  API Key：使用你刚才输入的同一把密钥"
+echo "如果使用 Codex 桌面端，请确认接口地址和模型与上面一致，并使用同一把密钥。"
 echo
 `;
 }
@@ -285,10 +282,7 @@ Write-Host ""
 Write-Host "第一次验证时，请粘贴下面这句话："
 Write-Host "  请用中文回复“连接成功”，不要读取、修改文件，也不要执行命令。"
 Write-Host ""
-Write-Host "如果使用 Cherry Studio，请在软件里新建供应商，并填写："
-Write-Host "  API 地址：$BaseUrl"
-Write-Host "  模型：$Model"
-Write-Host "  API Key：使用你刚才输入的同一把密钥"
+Write-Host "如果使用 Codex 桌面端，请确认接口地址和模型与上面一致，并使用同一把密钥。"
 Write-Host ""
 Write-Host "按 Enter 键关闭窗口。"
 [void](Read-Host)

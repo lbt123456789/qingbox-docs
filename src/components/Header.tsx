@@ -5,7 +5,7 @@ import { LogoMark } from "./icons";
 const jumpItems = [
   { id: "quick-start", label: "快速开始", hint: "从下载工具开始" },
   { id: "download", label: "软件下载", hint: "QingBox 脚本与常用客户端" },
-  { id: "clients", label: "常用 AI 软件", hint: "Codex、Cherry Studio、Claude Code" },
+  { id: "clients", label: "常用 AI 软件", hint: "Codex CLI、Codex 桌面端、Claude Code" },
   ...setupSteps.map((step) => ({
     id: step.id,
     label: `${step.index}. ${step.title}`,

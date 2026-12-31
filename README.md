@@ -52,5 +52,5 @@ npm run sync-scripts
 - 顶部导航：快速开始、软件下载、接入教程、常见问题、中转站后台
 - 左侧 6 步路线，完成勾选保存在浏览器本地
 - 下载区：Windows / macOS / Linux，以及芯片架构选择
-- 常用软件：Codex、Cherry Studio、Claude Code
+- 常用软件：Codex CLI、Codex 桌面端、Claude Code
 - 分步教程和常见问题

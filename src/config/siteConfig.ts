@@ -41,14 +41,9 @@ export interface OsDownloadGroup {
 }
 
 const codexTag = "rust-v0.180.0";
-const cherryVersion = "2.2.12";
 
 function codexAsset(fileName: string): string {
   return `https://github.com/openai/codex/releases/download/${codexTag}/${fileName}`;
-}
-
-function cherryAsset(fileName: string): string {
-  return `https://github.com/CherryHQ/cherry-studio/releases/download/v${cherryVersion}/${fileName}`;
 }
 
 export const siteConfig = {
@@ -56,7 +51,7 @@ export const siteConfig = {
   brandChinese: "晴盒 AI",
   brandSubtitle: "晴盒 AI · 一站式 AI 软件安装与接入文档",
   siteDescription:
-    "QingBox（晴盒 AI）帮助新手下载 AI 工具、获取密钥，并把 Codex、Cherry Studio 接入 DeepSeek。",
+    "QingBox（晴盒 AI）帮助新手下载 AI 工具、获取密钥，并把 Codex 接入 DeepSeek。",
 
   /** 右上角「中转站后台」按钮跳转地址 */
   consoleUrl: "https://api.qydw.men",
@@ -94,7 +89,6 @@ export const siteConfig = {
   versions: {
     qingboxScript: "1.0.0",
     codexCli: "0.180.0",
-    cherryStudio: cherryVersion,
     nodeMin: "20",
   },
 
@@ -102,8 +96,6 @@ export const siteConfig = {
     nodeDownload: "https://nodejs.org/zh-cn/download",
     codexCliDocs: "https://learn.chatgpt.com/docs/codex/cli",
     codexDesktopPage: "https://chatgpt.com/download/",
-    cherryStudioPage: "https://cherryai.com/download",
-    cherryStudioMirror: "https://releases.cherryai.com.cn/",
     claudeCodeDocs: "https://code.claude.com/docs/en/setup",
     claudeDesktopPage: "https://claude.com/download",
     codexInstallSh: "https://chatgpt.com/codex/install.sh",
@@ -325,108 +317,6 @@ export const siteConfig = {
           ],
           guide: "Linux 桌面端如官方页面提供安装方式，以该页面为准。",
           guideUrl: "https://chatgpt.com/download/",
-        },
-      ] satisfies OsDownloadGroup[],
-    },
-
-    cherry: {
-      id: "cherry",
-      name: "Cherry Studio",
-      shortName: "Cherry Studio",
-      badge: "新手推荐 · 接入 DeepSeek / 千问",
-      blurb:
-        "图形界面客户端。安装后新建 QingBox 供应商，填入 API 地址和密钥，即可选择 DeepSeek 或千问模型，不必先学命令行。",
-      groups: [
-        {
-          os: "windows",
-          chips: [
-            {
-              id: "x64",
-              label: "Intel / AMD x64",
-              hint: "下载安装版即可，按默认选项下一步。",
-              downloads: [
-                {
-                  label: "Windows 安装包",
-                  url: cherryAsset(`Cherry-Studio-${cherryVersion}-win-x64-setup.exe`),
-                },
-              ],
-            },
-            {
-              id: "arm64",
-              label: "ARM64",
-              hint: "ARM 版 Windows 请下载 ARM64 安装包。",
-              downloads: [
-                {
-                  label: "Windows ARM64 安装包",
-                  url: cherryAsset(`Cherry-Studio-${cherryVersion}-win-arm64-setup.exe`),
-                },
-              ],
-            },
-          ],
-        },
-        {
-          os: "macos",
-          chips: [
-            {
-              id: "arm64",
-              label: "Apple 芯片 M1–M4",
-              hint: "打开 dmg，把 Cherry Studio 拖到应用程序。",
-              downloads: [
-                {
-                  label: "macOS Apple 芯片 DMG",
-                  url: cherryAsset(`Cherry-Studio-${cherryVersion}-mac-arm64.dmg`),
-                },
-              ],
-            },
-            {
-              id: "x64",
-              label: "Intel 芯片",
-              hint: "Intel Mac 必须下载 x64 版本。",
-              downloads: [
-                {
-                  label: "macOS Intel DMG",
-                  url: cherryAsset(`Cherry-Studio-${cherryVersion}-mac-x64.dmg`),
-                },
-              ],
-            },
-          ],
-        },
-        {
-          os: "linux",
-          chips: [
-            {
-              id: "x64",
-              label: "x86_64",
-              hint: "AppImage 下载后需要赋予执行权限。Debian / Ubuntu 也可以改下 deb。",
-              downloads: [
-                {
-                  label: "Linux AppImage",
-                  url: cherryAsset(`Cherry-Studio-${cherryVersion}-linux-x64.AppImage`),
-                },
-                {
-                  label: "Linux deb",
-                  url: cherryAsset(`Cherry-Studio-${cherryVersion}-linux-x64.deb`),
-                },
-              ],
-            },
-            {
-              id: "arm64",
-              label: "ARM64",
-              hint: "ARM 设备请下载 ARM64 包。",
-              downloads: [
-                {
-                  label: "Linux ARM64 AppImage",
-                  url: cherryAsset(`Cherry-Studio-${cherryVersion}-linux-arm64.AppImage`),
-                },
-                {
-                  label: "Linux ARM64 deb",
-                  url: cherryAsset(`Cherry-Studio-${cherryVersion}-linux-arm64.deb`),
-                },
-              ],
-            },
-          ],
-          guide: "如果 GitHub 下载较慢，可改用 Cherry Studio 国内镜像页。",
-          guideUrl: "https://releases.cherryai.com.cn/",
         },
       ] satisfies OsDownloadGroup[],
     },

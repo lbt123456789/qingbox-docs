@@ -10,7 +10,6 @@ import { OsIcon } from "./icons";
 
 const tabs: Array<{ id: ClientId; label: string }> = [
   { id: "codex", label: "Codex CLI 与桌面端" },
-  { id: "cherry", label: "Cherry Studio" },
   { id: "claude", label: "Claude Code" },
 ];
 
@@ -50,10 +49,9 @@ export function ClientDownloads() {
         <strong>新手先看这一句</strong>
         <p>
           DeepSeek 是模型接口，不是需要单独安装的聊天软件。你不用再下载一个叫 DeepSeek 的客户端。
-          安装 Codex 或 Cherry Studio 后，填入 QingBox API Key 和接口地址
+          安装 Codex 后，用 QingBox 一键脚本写入 API Key 和接口地址
           <code> {siteConfig.apiBaseUrl} </code>
-          ，就可以在这些软件里使用 DeepSeek。千问也是同样的接法，把模型名换成后台提供的千问名称即可，例如
-          <code> {siteConfig.qwenModel} </code>。
+          ，就可以在 Codex 里使用 DeepSeek。
         </p>
       </div>
 
@@ -77,7 +75,9 @@ export function ClientDownloads() {
           <div className="client-intro">
             <h3>
               {client.name}
-              {"badge" in client && client.badge ? <span className="badge badge-mint">{client.badge}</span> : null}
+              {"badge" in client && typeof client.badge === "string" ? (
+                <span className="badge badge-mint">{client.badge}</span>
+              ) : null}
             </h3>
             <p>{client.blurb}</p>
           </div>
@@ -144,15 +144,6 @@ export function ClientDownloads() {
               <p>Claude Code 命令行安装：</p>
               <CommandBlock command={siteConfig.clients.claude.cliInstall[os]} />
             </div>
-          )}
-
-          {tab === "cherry" && (
-            <p className="guide-line">
-              当前固定版本 {siteConfig.versions.cherryStudio}。官方下载页：
-              <a href={siteConfig.links.cherryStudioPage} target="_blank" rel="noopener noreferrer">
-                cherryai.com/download
-              </a>
-            </p>
           )}
         </div>
       </div>

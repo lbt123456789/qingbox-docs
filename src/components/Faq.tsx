@@ -4,11 +4,11 @@ import { siteConfig } from "../config/siteConfig";
 const faqs = [
   {
     q: "DeepSeek 需要单独下载安装吗？",
-    a: "不需要。DeepSeek 是模型服务。安装 Codex 或 Cherry Studio 后，用 QingBox 密钥完成配置，就可以在这些软件里调用 DeepSeek。",
+    a: "不需要。DeepSeek 是模型服务。安装 Codex 后，用 QingBox 密钥完成配置，就可以在 Codex 里调用 DeepSeek。",
   },
   {
     q: "我应该先装 QingBox 脚本，还是先装 Codex？",
-    a: "建议先下载 QingBox 脚本，再获取密钥，然后安装 Codex 或 Cherry Studio。脚本可以在 Codex 安装前先写好配置，装好后再打开终端验证。",
+    a: "建议先下载 QingBox 脚本，再获取密钥，然后安装 Codex。脚本可以在 Codex 安装前先写好配置，装好后再打开终端验证。",
   },
   {
     q: "Windows 双击脚本后窗口一闪就消失？",
@@ -24,7 +24,7 @@ const faqs = [
   },
   {
     q: "调用时提示 401 或密钥无效？",
-    a: "重新复制后台密钥，确认没有多余空格。Codex 读取的是新终端里的环境变量，配置完成后必须关闭旧窗口。Cherry Studio 则需要重新保存供应商设置。",
+    a: "重新复制后台密钥，确认没有多余空格。Codex 读取的是新终端里的环境变量，配置完成后必须关闭旧窗口，再重新运行一键脚本或检查密钥。",
   },
   {
     q: "可以同时接入千问吗？",
@@ -93,7 +93,7 @@ export function Footer() {
         <p>{siteConfig.support.hours}</p>
       </div>
       <p className="footer-note">
-        本页提供安装说明和 QingBox 配置脚本。Codex、Cherry Studio、Claude Code、DeepSeek、千问等名称与软件归各自权利人所有。请只从本页列出的官方渠道下载第三方软件。
+        本页提供安装说明和 QingBox 配置脚本。Codex、Claude Code、DeepSeek、千问等名称与软件归各自权利人所有。请只从本页列出的官方渠道下载第三方软件。
       </p>
     </footer>
   );
