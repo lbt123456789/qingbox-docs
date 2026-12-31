@@ -73,7 +73,7 @@ export const searchIndex: SearchItem[] = [
     id: "config-generator",
     label: "Codex 配置一键生成器",
     hint: "本地生成 config.toml",
-    keywords: "配置 密钥 config.toml 模型 deepseek 生成器",
+    keywords: "配置 密钥 接口地址 config.toml 模型 deepseek 生成器",
   },
   ...setupSteps.map((step) => ({
     id: step.id,
@@ -81,7 +81,7 @@ export const searchIndex: SearchItem[] = [
     hint: "接入教程",
     keywords: `${step.title} ${step.short}`,
   })),
-  { id: "step-2", label: "2. 获取密钥", hint: "接入教程", keywords: "密钥 api key 后台 登录" },
+  { id: "step-2", label: "2. 获取 API 密钥", hint: "接入教程", keywords: "密钥 api key 控制台 登录 接口地址" },
   { id: "step-3", label: "3. 检查环境", hint: "接入教程", keywords: "node npm 环境 终端" },
   { id: "step-4", label: "4. 安装 Codex / 客户端", hint: "接入教程", keywords: "codex 安装 npm" },
   { id: "step-6", label: "6. 验证首次调用", hint: "接入教程", keywords: "验证 连接成功 报错 401" },

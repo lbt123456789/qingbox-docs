@@ -2,14 +2,15 @@
  * QingBox 站点唯一配置入口。
  *
  * 站长以后只改这个文件，就可以更新：
- * - 中转站后台地址、API Base URL、默认模型
+ * - 控制台地址、示例接口地址、默认模型
  * - 各软件版本号与下载链接
  * - 客服联系方式
  * - QingBox 图形安装包地址（目前还没有 .exe / .dmg 时保持 null，页面会改为下载一键配置脚本）
  *
- * 修改 apiBaseUrl、defaultModel、consoleUrl 之后，请运行：
+ * 修改 defaultModel、consoleUrl 之后，请运行：
  *   npm run sync-scripts
- * 这样 public/downloads 里的一键配置脚本会同步写入新的默认地址。
+ * 这样 public/downloads 里的一键配置脚本会同步更新。
+ * 脚本不会写入固定接口地址，运行时由用户自己填写。
  * `npm run dev` 和 `npm run build` 会自动执行这一步。
  */
 
@@ -49,42 +50,39 @@ function codexAsset(fileName: string): string {
 export const siteConfig = {
   brandName: "QingBox",
   brandChinese: "晴盒 AI",
-  brandSubtitle: "晴盒 AI · 一站式 AI 软件安装与接入文档",
+  brandSubtitle: "晴盒 AI · 工具安装与接入教程",
   siteDescription:
-    "QingBox（晴盒 AI）帮助新手下载 AI 工具、获取密钥，并把 Codex 接入 DeepSeek。",
+    "QingBox（晴盒 AI）帮助新手下载 AI 工具，填写自己的接口地址和 API 密钥，并把 Codex 接入 DeepSeek。",
 
-  /** 右上角「中转站后台」按钮跳转地址 */
-  consoleUrl: "https://api.qydw.men",
+  /** 右上角「控制台」按钮跳转地址。留空则不显示该按钮。 */
+  consoleUrl: "https://platform.deepseek.com",
 
   /**
-   * 写入 Codex / OpenAI 兼容客户端的接口地址。
-   * 多数中转站需要带 /v1。如果后台给出的地址已经包含 /v1，不要重复添加。
+   * 仅用作输入框占位示例，不会写入脚本或生成器的默认值。
+   * 用户必须自己填写接口地址，例如官方 DeepSeek 地址或自己的接口。
    */
-  apiBaseUrl: "https://api.qydw.men/v1",
+  exampleApiBaseUrl: "https://your-api-endpoint.example.com/v1",
 
-  /** 页面和配置脚本里写明的接口运营方。 */
-  operatorName: "晴幼个人（QingBox）",
-  operatorNotice: "api.qydw.men 由晴幼个人（QingBox）运营。",
-  relayDisclosure:
-    "配置完成后，API 密钥、对话和 Codex 读取的文件会发送到 api.qydw.men，并由该地址中转。api.qydw.men 由晴幼个人（QingBox）运营。",
+  /** 官方 DeepSeek 接口地址，只作为教程示例，不会自动填进配置。 */
+  officialDeepSeekApiUrl: "https://api.deepseek.com",
 
-  /** 一键脚本默认写入的模型名。以后后台模型名变了，只改这里。 */
+  /** 一键脚本默认写入的模型名。以后控制台里的模型名变了，只改这里。 */
   defaultModel: "deepseek-chat",
 
-  /** 配置生成器里给新手选择的模型。名称必须与中转站后台一致。 */
+  /** 配置生成器里给新手选择的模型。名称必须与你使用的接口一致。 */
   modelChoices: [
     { id: "deepseek-chat", label: "deepseek-chat", hint: "日常对话和编程，默认推荐" },
     { id: "deepseek-reasoner", label: "deepseek-reasoner", hint: "需要更强推理时再选" },
-    { id: "gpt-5-codex", label: "gpt-5-codex", hint: "仅当后台已经开通这个模型时选择" },
+    { id: "gpt-5-codex", label: "gpt-5-codex", hint: "仅当你的接口已经开通这个模型时选择" },
   ],
 
-  /** 文档里给千问准备的示例模型名，可按后台实际名称修改。 */
+  /** 文档里给千问准备的示例模型名，可按控制台实际名称修改。 */
   qwenModel: "qwen-plus",
 
   /**
    * Codex 自定义供应商使用的协议。
-   * DeepSeek 及多数国内中转站走 Chat Completions，因此默认 chat。
-   * 如果后台明确要求 Responses API，再改成 responses。
+   * DeepSeek 及多数 OpenAI 兼容接口走 Chat Completions，因此默认 chat。
+   * 如果控制台明确要求 Responses API，再改成 responses。
    */
   wireApi: "chat" as "chat" | "responses",
 
@@ -93,7 +91,7 @@ export const siteConfig = {
   envKeyName: "QINGBOX_API_KEY",
 
   support: {
-    /** 换成真实客服邮箱。留空则页脚只显示后台入口。 */
+    /** 换成真实客服邮箱。留空则页脚不显示邮箱。 */
     email: "support@qydw.men",
     hours: "工作日 10:00–19:00（北京时间）",
     note: "安装或接入遇到问题，请先看常见问题，仍无法解决时再联系支持。",
@@ -121,7 +119,7 @@ export const siteConfig = {
     title: "下载 QingBox 一键配置工具",
     badge: "推荐先安装",
     summary:
-      "先下载对应系统的一键配置脚本。脚本只在本机配置 Codex：写入接口地址，并把密钥保存为仅 Codex 读取的 QINGBOX_API_KEY。之后运行 Codex 时，密钥、对话和 Codex 读取的文件会发送给晴幼个人（QingBox），由对方的 api.qydw.men 接收。该地址不是 DeepSeek 或 OpenAI 的官方接口。脚本不会修改其他软件使用的 OPENAI_API_KEY 或 OPENAI_BASE_URL。",
+      "先下载对应系统的一键配置脚本。脚本只在本机配置 Codex：请你填写自己的接口地址和 API 密钥，并把密钥保存为仅 Codex 读取的 QINGBOX_API_KEY。之后运行 Codex 时，密钥、对话和 Codex 读取的文件会发送到你填写的接口地址。脚本不会修改其他软件使用的 OPENAI_API_KEY 或 OPENAI_BASE_URL。",
     /**
      * 以后如果有图形安装包，把对应芯片的 url 从 null 改成真实下载地址。
      * 页面会优先展示安装包按钮，脚本仍保留为备用方式。
@@ -340,7 +338,7 @@ export const siteConfig = {
       shortName: "DeepSeek Harness",
       badge: "官方开源",
       blurb:
-        "DeepSeek Harness（dsh）是 DeepSeek 官方开源的 AI 助手。桌面端可直接安装；也可以用命令在本机打开网页版。它支持 OpenAI 兼容接口，可以接到 QingBox。",
+        "DeepSeek Harness（dsh）是 DeepSeek 官方开源的 AI 助手。桌面端可直接安装；也可以用命令在本机打开网页版。它支持 OpenAI 兼容接口，可以填写你自己的接口地址和 API 密钥。",
       webCommand: "npx @deepseek-ai/dsh web",
       groups: [
         {
@@ -449,7 +447,7 @@ export const siteConfig = {
       name: "Claude Code",
       shortName: "Claude Code",
       blurb:
-        "Claude Code 是命令行编程助手。官方桌面端里也有 Code 入口。它默认连接 Anthropic；如需走 QingBox 中转，请以后台说明的地址和密钥为准。",
+        "Claude Code 是命令行编程助手。官方桌面端里也有 Code 入口。它默认连接 Anthropic；如需改用其他接口，请以该服务控制台给出的地址和 API 密钥为准。",
       cliInstall: {
         windows: "irm https://claude.ai/install.ps1 | iex",
         macos: "curl -fsSL https://claude.ai/install.sh | bash",
@@ -575,7 +573,7 @@ export const osLabels: Record<OsId, string> = {
 
 export const setupSteps = [
   { id: "step-1", index: 1, title: "下载工具", short: "下载工具" },
-  { id: "step-2", index: 2, title: "获取密钥", short: "获取密钥" },
+  { id: "step-2", index: 2, title: "获取 API 密钥", short: "获取密钥" },
   { id: "step-3", index: 3, title: "检查环境", short: "检查环境" },
   { id: "step-4", index: 4, title: "安装 Codex / 客户端", short: "安装客户端" },
   { id: "step-5", index: 5, title: "配置接入 DeepSeek", short: "配置接入" },

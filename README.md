@@ -20,19 +20,19 @@ npm run preview
 
 ## 以后只改一个配置文件
 
-所有下载链接、版本号、中转站后台地址、API Base URL、默认模型和客服信息，都在：
+所有下载链接、版本号、控制台地址、示例接口地址、默认模型和客服信息，都在：
 
 `src/config/siteConfig.ts`
 
 常见修改：
 
-1. 更换中转站后台：修改 `consoleUrl`。
-2. 更换接口地址或默认模型：修改 `apiBaseUrl`、`defaultModel`。
+1. 更换控制台地址：修改 `consoleUrl`。留空则页面不显示控制台按钮。
+2. 更换默认模型：修改 `defaultModel`。接口地址不写死，由用户在脚本和配置生成器里自己填写。
 3. 软件发了新版本：修改 `versions` 里的版本号，并同步更新对应下载 URL。
 4. 以后有 QingBox 图形安装包：把 `qingboxTool.installers` 里对应系统和芯片的 `null` 改成 `.exe` / `.dmg` 下载地址。页面会自动出现“下载图形安装包”按钮。
 5. 更换客服邮箱：修改 `support.email`。
 
-修改接口地址或模型后运行：
+修改默认模型或控制台地址后运行：
 
 ```bash
 npm run sync-scripts
@@ -45,11 +45,11 @@ npm run sync-scripts
 - `public/downloads/qingbox-setup-linux.sh`
 - `public/downloads/checksums.json`
 
-这些脚本只在用户自己的电脑上询问 API Key，并写入 Codex 配置和 `QINGBOX_API_KEY`。它们不会修改 `OPENAI_API_KEY` 或 `OPENAI_BASE_URL`。之后运行 Codex 时，密钥、对话和 Codex 读取的文件会发送给晴幼个人（QingBox），由 `api.qydw.men` 接收。该地址不是 DeepSeek 或 OpenAI 的官方接口。
+这些脚本只在用户自己的电脑上询问接口地址和 API 密钥，并写入 Codex 配置和 `QINGBOX_API_KEY`。它们不会修改 `OPENAI_API_KEY` 或 `OPENAI_BASE_URL`。之后运行 Codex 时，API 密钥、对话和 Codex 读取的文件会发送到用户填写的接口地址。
 
 ## 页面结构
 
-- 顶部导航：快速开始、软件下载、接入教程、常见问题、中转站后台
+- 顶部导航：快速开始、软件下载、接入教程、常见问题、控制台
 - 左侧 6 步路线，完成勾选保存在浏览器本地
 - 下载区：Windows / macOS / Linux，以及芯片架构选择
 - 常用软件：Codex CLI、Codex 桌面端、DeepSeek Harness、Claude Code

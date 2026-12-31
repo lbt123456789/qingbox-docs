@@ -7,13 +7,13 @@ $ErrorActionPreference = "Stop"
 [Console]::OutputEncoding = [System.Text.Encoding]::UTF8
 $OutputEncoding = [System.Text.Encoding]::UTF8
 
-$BaseUrl = "https://api.qydw.men/v1"
+$BaseUrl = ""
 $Model = "deepseek-chat"
 $ProviderId = "qingbox"
 $ProviderName = "QingBox"
 $EnvKeyName = "QINGBOX_API_KEY"
 $WireApi = "chat"
-$ConsoleUrl = "https://api.qydw.men"
+$ExampleUrl = "https://your-api-endpoint.example.com/v1"
 
 Write-Host "========================================"
 Write-Host " QingBox 一键配置工具  v1.0.0"
@@ -21,13 +21,12 @@ Write-Host " 系统：Windows"
 Write-Host "========================================"
 Write-Host ""
 Write-Host "本脚本只配置 Codex，不会改动其他软件的 OpenAI 设置。"
-Write-Host "它会备份已有 Codex 配置，写入接口地址，并把密钥保存为仅 Codex 读取的 $EnvKeyName。"
-Write-Host "默认接口地址：$BaseUrl"
-Write-Host "之后运行 Codex 时，密钥、对话和 Codex 读取的文件会发送给晴幼个人（QingBox），由该接口地址接收。"
-Write-Host "api.qydw.men 由晴幼个人（QingBox）运营。"
-Write-Host "该地址是 QingBox 中转，不是 DeepSeek 或 OpenAI 的官方接口。"
+Write-Host "它会备份已有 Codex 配置，写入你填写的接口地址，并把密钥保存为仅 Codex 读取的 $EnvKeyName。"
+Write-Host "之后运行 Codex 时，API 密钥、对话和 Codex 读取的文件会发送到你填写的接口地址。"
 Write-Host "脚本不会修改 OPENAI_API_KEY 或 OPENAI_BASE_URL。"
-Write-Host "还没有密钥？请先打开：$ConsoleUrl"
+Write-Host "还没有密钥？可以先打开控制台：https://platform.deepseek.com"
+Write-Host "官方 DeepSeek 接口地址示例：https://api.deepseek.com"
+Write-Host "示例占位地址 $ExampleUrl 不能直接使用。"
 Write-Host ""
 
 $arch = $env:PROCESSOR_ARCHITECTURE
@@ -44,16 +43,24 @@ if (-not (Get-Command codex -ErrorAction SilentlyContinue)) {
   Write-Host ""
 }
 
-$inputUrl = Read-Host "API 地址 [$BaseUrl]"
-if ($inputUrl -and $inputUrl.Trim().Length -gt 0) {
-  $BaseUrl = $inputUrl.Trim()
-}
-if ($BaseUrl -notmatch "^https?://") {
-  Write-Host "API 地址必须以 http:// 或 https:// 开头。"
-  exit 1
+while ($true) {
+  $BaseUrl = (Read-Host "请输入你的接口地址（必须以 http:// 或 https:// 开头）").Trim()
+  if ([string]::IsNullOrWhiteSpace($BaseUrl)) {
+    Write-Host "接口地址不能为空，请填写你自己的接口地址。"
+    continue
+  }
+  if ($BaseUrl -like "*your-api-endpoint.example.com*") {
+    Write-Host "示例地址不能使用，请填写真实的接口地址。"
+    continue
+  }
+  if ($BaseUrl -notmatch "^https?://") {
+    Write-Host "接口地址必须以 http:// 或 https:// 开头。"
+    continue
+  }
+  break
 }
 
-$secure = Read-Host "请输入 QingBox API Key（输入时不显示）" -AsSecureString
+$secure = Read-Host "请输入 API 密钥（输入时不显示）" -AsSecureString
 $bstr = [Runtime.InteropServices.Marshal]::SecureStringToBSTR($secure)
 try {
   $apiKey = [Runtime.InteropServices.Marshal]::PtrToStringBSTR($bstr)
@@ -123,9 +130,7 @@ Write-Host "  API 地址：$BaseUrl"
 Write-Host "  默认模型：$Model"
 Write-Host "  本地密钥变量：$EnvKeyName"
 Write-Host "未修改 OPENAI_API_KEY 或 OPENAI_BASE_URL。"
-Write-Host "之后运行 Codex 时，密钥、对话和 Codex 读取的文件会发送给晴幼个人（QingBox），由 $BaseUrl 接收。"
-Write-Host "api.qydw.men 由晴幼个人（QingBox）运营。"
-Write-Host "该地址是 QingBox 中转，不是 DeepSeek 或 OpenAI 的官方接口。"
+Write-Host "之后运行 Codex 时，API 密钥、对话和 Codex 读取的文件会发送到 $BaseUrl。"
 Write-Host ""
 Write-Host "请关闭当前窗口，再打开一个新的终端，然后运行："
 Write-Host "  codex"

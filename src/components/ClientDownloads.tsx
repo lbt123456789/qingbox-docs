@@ -106,9 +106,8 @@ function ClientCard({ id }: { id: ClientId }) {
             <p>也可以安装 Node.js 后，用这条命令打开本地网页版：</p>
             <CommandBlock command={siteConfig.clients.harness.webCommand} />
             <p className="guide-line">
-              启动后会打开本机页面。若要接入 QingBox，在设置里添加自定义模型接口，地址填{" "}
-              <code>{siteConfig.apiBaseUrl}</code>
-              ，协议选 OpenAI Chat Completions，再填入 QingBox 密钥。接入后，密钥、对话和 Harness 读取的文件会发送给{siteConfig.operatorName}，由该地址接收。这个地址不是 DeepSeek 官方接口。
+              启动后会打开本机页面。若要接入自己的接口，在设置里添加自定义模型接口，地址填写你自己的接口地址，
+              协议选 OpenAI Chat Completions，再填入对应的 API 密钥。接入后，密钥、对话和 Harness 读取的文件会发送到你填写的接口地址。
             </p>
           </div>
         )}

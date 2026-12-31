@@ -102,9 +102,11 @@ export function Header({
           )}
         </div>
 
-        <a className="console-btn" href={siteConfig.consoleUrl} target="_blank" rel="noopener noreferrer">
-          中转站后台
-        </a>
+        {siteConfig.consoleUrl ? (
+          <a className="console-btn" href={siteConfig.consoleUrl} target="_blank" rel="noopener noreferrer">
+            控制台
+          </a>
+        ) : null}
       </div>
     </header>
   );

@@ -23,15 +23,18 @@ await build({
 
 const { siteConfig } = await import(`${pathToFileURL(bundled).href}?t=${Date.now()}`);
 
-const baseUrl = siteConfig.apiBaseUrl;
 const model = siteConfig.defaultModel;
 const providerId = siteConfig.providerId;
 const providerName = siteConfig.providerName;
 const envKey = siteConfig.envKeyName;
 const wireApi = siteConfig.wireApi;
 const consoleUrl = siteConfig.consoleUrl;
-const operatorNotice = siteConfig.operatorNotice;
+const exampleUrl = siteConfig.exampleApiBaseUrl;
+const officialUrl = siteConfig.officialDeepSeekApiUrl;
 const version = siteConfig.versions.qingboxScript;
+const consoleHint = consoleUrl
+  ? `还没有密钥？可以先打开控制台：${consoleUrl}`
+  : "还没有密钥？请先到你使用的服务控制台创建 API 密钥。";
 
 function unixScript(osLabel) {
   return `#!/usr/bin/env bash
@@ -39,13 +42,13 @@ function unixScript(osLabel) {
 # 只配置 Codex。不会修改 OPENAI_API_KEY 或 OPENAI_BASE_URL。运行 Codex 后，密钥和对话会发送到配置的接口地址。
 set -euo pipefail
 
-BASE_URL="${baseUrl}"
+BASE_URL=""
 MODEL="${model}"
 PROVIDER_ID="${providerId}"
 PROVIDER_NAME="${providerName}"
 ENV_KEY_NAME="${envKey}"
 WIRE_API="${wireApi}"
-CONSOLE_URL="${consoleUrl}"
+EXAMPLE_URL="${exampleUrl}"
 
 echo "========================================"
 echo " QingBox 一键配置工具  v${version}"
@@ -54,16 +57,16 @@ echo "========================================"
 echo
 echo "本脚本只配置 Codex，不会改动其他软件的 OpenAI 设置。"
 echo "它会："
-echo "  1. 询问你的 QingBox API Key"
+echo "  1. 询问你自己的接口地址和 API 密钥"
 echo "  2. 备份已有的 ~/.codex/config.toml 和 ~/.qingbox/env"
-echo "  3. 写入 Codex 配置，默认接口地址是 ${baseUrl}"
+echo "  3. 把你填写的接口地址写入 Codex 配置"
 echo "  4. 把密钥保存为仅 Codex 读取的 ${envKey}"
 echo
-echo "之后运行 Codex 时，密钥、对话和 Codex 读取的文件会发送给晴幼个人（QingBox），由上述接口地址接收。"
-echo "${operatorNotice}"
-echo "该地址是 QingBox 中转，不是 DeepSeek 或 OpenAI 的官方接口。"
+echo "之后运行 Codex 时，API 密钥、对话和 Codex 读取的文件会发送到你填写的接口地址。"
 echo "脚本不会修改 OPENAI_API_KEY 或 OPENAI_BASE_URL。"
-echo "还没有密钥？请先打开中转站后台：${consoleUrl}"
+echo "${consoleHint}"
+echo "官方 DeepSeek 接口地址示例：${officialUrl}"
+echo "示例占位地址 ${exampleUrl} 不能直接使用。"
 echo
 
 ARCH="$(uname -m)"
@@ -75,21 +78,32 @@ if ! command -v codex >/dev/null 2>&1; then
   echo
 fi
 
-printf "API 地址 [%s]: " "\${BASE_URL}"
-read -r INPUT_URL || true
-if [ -n "\${INPUT_URL}" ]; then
-  BASE_URL="\${INPUT_URL}"
-fi
-
-case "\${BASE_URL}" in
-  http://*|https://*) ;;
-  *)
-    echo "API 地址必须以 http:// 或 https:// 开头。"
+while true; do
+  printf "请输入你的接口地址（必须以 http:// 或 https:// 开头）: "
+  if ! read -r BASE_URL; then
+    echo "没有输入接口地址，已退出。"
     exit 1
-    ;;
-esac
+  fi
+  BASE_URL="$(printf '%s' "\${BASE_URL}" | sed 's/^[[:space:]]*//;s/[[:space:]]*$//')"
+  if [ -z "\${BASE_URL}" ]; then
+    echo "接口地址不能为空，请填写你自己的接口地址。"
+    continue
+  fi
+  case "\${BASE_URL}" in
+    *your-api-endpoint.example.com*)
+      echo "示例地址不能使用，请填写真实的接口地址。"
+      continue
+      ;;
+  esac
+  case "\${BASE_URL}" in
+    http://*|https://*) break ;;
+    *)
+      echo "接口地址必须以 http:// 或 https:// 开头。"
+      ;;
+  esac
+done
 
-printf "请输入 QingBox API Key（输入时不显示）: "
+printf "请输入 API 密钥（输入时不显示）: "
 read -r -s API_KEY || true
 echo
 if [ -z "\${API_KEY}" ]; then
@@ -183,9 +197,7 @@ echo "  API 地址：\${BASE_URL}"
 echo "  默认模型：\${MODEL}"
 echo "  本地密钥变量：\${ENV_KEY_NAME}"
 echo "未修改 OPENAI_API_KEY 或 OPENAI_BASE_URL。"
-echo "之后运行 Codex 时，密钥、对话和 Codex 读取的文件会发送给晴幼个人（QingBox），由 \${BASE_URL} 接收。"
-echo "${operatorNotice}"
-echo "该地址是 QingBox 中转，不是 DeepSeek 或 OpenAI 的官方接口。"
+echo "之后运行 Codex 时，API 密钥、对话和 Codex 读取的文件会发送到 \${BASE_URL}。"
 echo
 echo "请关闭当前终端，再打开一个新终端，然后运行："
 echo "  codex"
@@ -204,13 +216,13 @@ $ErrorActionPreference = "Stop"
 [Console]::OutputEncoding = [System.Text.Encoding]::UTF8
 $OutputEncoding = [System.Text.Encoding]::UTF8
 
-$BaseUrl = "${baseUrl}"
+$BaseUrl = ""
 $Model = "${model}"
 $ProviderId = "${providerId}"
 $ProviderName = "${providerName}"
 $EnvKeyName = "${envKey}"
 $WireApi = "${wireApi}"
-$ConsoleUrl = "${consoleUrl}"
+$ExampleUrl = "${exampleUrl}"
 
 Write-Host "========================================"
 Write-Host " QingBox 一键配置工具  v${version}"
@@ -218,13 +230,12 @@ Write-Host " 系统：Windows"
 Write-Host "========================================"
 Write-Host ""
 Write-Host "本脚本只配置 Codex，不会改动其他软件的 OpenAI 设置。"
-Write-Host "它会备份已有 Codex 配置，写入接口地址，并把密钥保存为仅 Codex 读取的 $EnvKeyName。"
-Write-Host "默认接口地址：$BaseUrl"
-Write-Host "之后运行 Codex 时，密钥、对话和 Codex 读取的文件会发送给晴幼个人（QingBox），由该接口地址接收。"
-Write-Host "${operatorNotice}"
-Write-Host "该地址是 QingBox 中转，不是 DeepSeek 或 OpenAI 的官方接口。"
+Write-Host "它会备份已有 Codex 配置，写入你填写的接口地址，并把密钥保存为仅 Codex 读取的 $EnvKeyName。"
+Write-Host "之后运行 Codex 时，API 密钥、对话和 Codex 读取的文件会发送到你填写的接口地址。"
 Write-Host "脚本不会修改 OPENAI_API_KEY 或 OPENAI_BASE_URL。"
-Write-Host "还没有密钥？请先打开：$ConsoleUrl"
+Write-Host "${consoleHint}"
+Write-Host "官方 DeepSeek 接口地址示例：${officialUrl}"
+Write-Host "示例占位地址 $ExampleUrl 不能直接使用。"
 Write-Host ""
 
 $arch = $env:PROCESSOR_ARCHITECTURE
@@ -241,16 +252,24 @@ if (-not (Get-Command codex -ErrorAction SilentlyContinue)) {
   Write-Host ""
 }
 
-$inputUrl = Read-Host "API 地址 [$BaseUrl]"
-if ($inputUrl -and $inputUrl.Trim().Length -gt 0) {
-  $BaseUrl = $inputUrl.Trim()
-}
-if ($BaseUrl -notmatch "^https?://") {
-  Write-Host "API 地址必须以 http:// 或 https:// 开头。"
-  exit 1
+while ($true) {
+  $BaseUrl = (Read-Host "请输入你的接口地址（必须以 http:// 或 https:// 开头）").Trim()
+  if ([string]::IsNullOrWhiteSpace($BaseUrl)) {
+    Write-Host "接口地址不能为空，请填写你自己的接口地址。"
+    continue
+  }
+  if ($BaseUrl -like "*your-api-endpoint.example.com*") {
+    Write-Host "示例地址不能使用，请填写真实的接口地址。"
+    continue
+  }
+  if ($BaseUrl -notmatch "^https?://") {
+    Write-Host "接口地址必须以 http:// 或 https:// 开头。"
+    continue
+  }
+  break
 }
 
-$secure = Read-Host "请输入 QingBox API Key（输入时不显示）" -AsSecureString
+$secure = Read-Host "请输入 API 密钥（输入时不显示）" -AsSecureString
 $bstr = [Runtime.InteropServices.Marshal]::SecureStringToBSTR($secure)
 try {
   $apiKey = [Runtime.InteropServices.Marshal]::PtrToStringBSTR($bstr)
@@ -320,9 +339,7 @@ Write-Host "  API 地址：$BaseUrl"
 Write-Host "  默认模型：$Model"
 Write-Host "  本地密钥变量：$EnvKeyName"
 Write-Host "未修改 OPENAI_API_KEY 或 OPENAI_BASE_URL。"
-Write-Host "之后运行 Codex 时，密钥、对话和 Codex 读取的文件会发送给晴幼个人（QingBox），由 $BaseUrl 接收。"
-Write-Host "${operatorNotice}"
-Write-Host "该地址是 QingBox 中转，不是 DeepSeek 或 OpenAI 的官方接口。"
+Write-Host "之后运行 Codex 时，API 密钥、对话和 Codex 读取的文件会发送到 $BaseUrl。"
 Write-Host ""
 Write-Host "请关闭当前窗口，再打开一个新的终端，然后运行："
 Write-Host "  codex"

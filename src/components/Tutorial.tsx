@@ -48,20 +48,24 @@ export function Tutorial() {
       </article>
 
       <article className="step-article" id="step-2">
-        <h3>2. 获取密钥</h3>
+        <h3>2. 获取 API 密钥</h3>
         <p>
-          打开
-          <a href={siteConfig.consoleUrl} target="_blank" rel="noopener noreferrer"> 中转站后台 </a>
-          ，登录或注册账号。在后台创建一把 API Key，并立刻复制保存。密钥相当于密码，不要发到群里，也不要写进公开文档。
+          打开你要使用的服务控制台，登录或注册账号。如果使用官方 DeepSeek，可以打开
+          {siteConfig.consoleUrl ? (
+            <a href={siteConfig.consoleUrl} target="_blank" rel="noopener noreferrer"> DeepSeek 控制台 </a>
+          ) : (
+            " DeepSeek 控制台 "
+          )}
+          。在控制台创建一把 API 密钥，并立刻复制保存。同时记下该服务给出的接口地址。密钥相当于密码，不要发到群里，也不要写进公开文档。
         </p>
         <ol>
-          <li>点击页面右上角“中转站后台”。</li>
-          <li>登录后找到 API Key 或令牌页面，新建一把密钥。</li>
-          <li>复制完整密钥。页面关闭后如果再也看不到全文，需要重新创建。</li>
+          <li>点击页面右上角“控制台”，或打开你自己的接口服务页面。</li>
+          <li>登录后找到 API 密钥页面，新建一把密钥。</li>
+          <li>复制完整密钥，并复制控制台给出的接口地址。页面关闭后如果再也看不到全文，需要重新创建。</li>
         </ol>
-        <DoneMark>你已经复制好一把完整的 QingBox API Key，并知道它只保存在自己手里。</DoneMark>
+        <DoneMark>你已经复制好一把完整的 API 密钥和对应的接口地址，并知道它们只保存在自己手里。</DoneMark>
         <FixMark>
-          <p>打不开后台时，先确认网络可以访问该地址。登录失败时，检查账号是否输入完整。不要使用别人发来的来路不明密钥。</p>
+          <p>打不开控制台时，先确认网络可以访问该地址。登录失败时，检查账号是否输入完整。不要使用别人发来的来路不明密钥。</p>
         </FixMark>
       </article>
 
@@ -104,28 +108,29 @@ export function Tutorial() {
       <article className="step-article" id="step-5">
         <h3>5. 配置接入 DeepSeek</h3>
         <p>
-          这一步把 QingBox 密钥和接口地址交给 Codex。推荐直接运行刚才下载的一键脚本。脚本会写入 Codex 配置，默认模型是
+          这一步把你自己的 API 密钥和接口地址交给 Codex。推荐直接运行刚才下载的一键脚本。脚本会请你填写接口地址，默认模型是
           <code> {siteConfig.defaultModel} </code>
-          。脚本只设置 QINGBOX_API_KEY，不会修改其他软件使用的 OPENAI_API_KEY 或 OPENAI_BASE_URL。之后运行 Codex 时，密钥、对话和 Codex 读取的文件会发送给{siteConfig.operatorName}，由下面的接口地址接收。该地址不是 DeepSeek 或 OpenAI 的官方接口。
+          。脚本只设置 QINGBOX_API_KEY，不会修改其他软件使用的 OPENAI_API_KEY 或 OPENAI_BASE_URL。之后运行 Codex 时，API 密钥、对话和 Codex 读取的文件会发送到你填写的接口地址。
         </p>
-        <p>脚本会写入下面这些值。如果需要手动核对，可以直接复制：</p>
+        <p>如果需要手动核对，可以参考下面这些值。接口地址请填写你自己的，不要使用示例地址：</p>
         <ul>
           <li>
-            API 地址：<code>{siteConfig.apiBaseUrl}</code>
-            <CopyButton text={siteConfig.apiBaseUrl} label="复制地址" />
-            <span className="muted"> {siteConfig.operatorNotice}</span>
+            接口地址示例：<code>{siteConfig.exampleApiBaseUrl}</code>
+            <span className="muted"> 官方 DeepSeek 可填写 </span>
+            <code>{siteConfig.officialDeepSeekApiUrl}</code>
+            <CopyButton text={siteConfig.officialDeepSeekApiUrl} label="复制官方地址" />
           </li>
-          <li>API Key：使用第 2 步拿到的 QingBox 密钥</li>
+          <li>API 密钥：使用第 2 步拿到的密钥</li>
           <li>
             模型：<code>{siteConfig.defaultModel}</code>
             <CopyButton text={siteConfig.defaultModel} label="复制模型名" />
           </li>
         </ul>
         <ConfigGenerator />
-        <p>配置完成后，Codex 会通过 QingBox 调用 DeepSeek。不要再去寻找一个单独的 DeepSeek 安装程序。</p>
+        <p>配置完成后，Codex 会按你填写的接口地址调用模型。如果使用官方 DeepSeek，就填写 DeepSeek 控制台给出的地址和密钥。</p>
         <DoneMark>Codex 配置文件已经生成，并且接口地址、模型和密钥都已写好。</DoneMark>
         <FixMark>
-          <p>接口地址漏掉 /v1 时，调用常常失败。密钥前后如果复制进了空格，也会提示认证失败。改完配置后要重新打开终端或重启客户端。</p>
+          <p>有的接口地址需要带 /v1，有的不需要，请按控制台说明填写。密钥前后如果复制进了空格，也会提示认证失败。改完配置后要重新打开终端或重启客户端。</p>
         </FixMark>
       </article>
 
@@ -141,7 +146,7 @@ export function Tutorial() {
         <p>如果使用 Codex 桌面端，打开 Codex 后发送同一句话。</p>
         <DoneMark>模型用中文回复“连接成功”，并且没有要求你提供额外的官方账号登录。</DoneMark>
         <FixMark>
-          <p>出现 401 或 unauthorized，通常是密钥错误或没有重新打开终端。出现 404，检查 API 地址是否完整。一直转圈时，先确认网络能打开中转站后台。模型如果开始读文件，先停止这次对话，重新发送上面的测试提示词。</p>
+          <p>出现 401 或 unauthorized，通常是密钥错误或没有重新打开终端。出现 404，检查接口地址是否完整。一直转圈时，先确认网络能打开你填写的接口地址。模型如果开始读文件，先停止这次对话，重新发送上面的测试提示词。</p>
         </FixMark>
       </article>
     </section>

@@ -57,7 +57,6 @@ export function FeaturedDownload() {
             <span className="badge">{siteConfig.qingboxTool.badge}</span>
           </div>
           <p>{siteConfig.qingboxTool.summary}</p>
-          <p className="relay-disclosure">{siteConfig.relayDisclosure}</p>
         </div>
         <div className="os-switch" role="tablist" aria-label="选择操作系统">
           {osOrder.map((item) => (
@@ -109,7 +108,7 @@ export function FeaturedDownload() {
                   已选择：{osLabels[os]} · {chips.find((item) => item.id === chip)?.label}
                 </p>
                 <p className="muted">
-                  脚本版本 {siteConfig.versions.qingboxScript}。下载后按下方说明运行，并输入 QingBox API Key。
+                  脚本版本 {siteConfig.versions.qingboxScript}。下载后按下方说明运行，并输入你自己的接口地址和 API 密钥。
                 </p>
               </div>
               <div className="action-buttons">
@@ -135,7 +134,7 @@ export function FeaturedDownload() {
               {os === "windows" && (
                 <ol>
                   <li>下载 <code>qingbox-setup-win.bat</code>。如果浏览器提示“此文件可能有害”，选择保留。</li>
-                  <li>双击运行。窗口会显示检测到的系统架构，并请你输入 API Key。</li>
+                  <li>双击运行。窗口会显示检测到的系统架构，并请你输入接口地址和 API 密钥。</li>
                   <li>输入时密钥不会显示在屏幕上。确认前，窗口会列出即将写入的 Codex 配置和 QINGBOX_API_KEY。脚本会先备份旧配置，且不会修改 OPENAI_API_KEY 或 OPENAI_BASE_URL。</li>
                   <li>完成后关闭窗口，重新打开终端，再运行 <code>codex</code>。</li>
                 </ol>
@@ -148,7 +147,7 @@ export function FeaturedDownload() {
                     <code>chmod +x qingbox-setup-mac.command && ./qingbox-setup-mac.command</code>
                   </li>
                   <li>如果系统提示无法打开，请在“系统设置 → 隐私与安全性”中允许该脚本。</li>
-                  <li>按提示输入 API Key。脚本会先备份旧文件，再写入 <code>~/.codex/config.toml</code>，并把密钥保存为仅 Codex 读取的 <code>QINGBOX_API_KEY</code>。它不会修改 <code>OPENAI_API_KEY</code> 或 <code>OPENAI_BASE_URL</code>。完成后重新打开终端，再运行 <code>codex</code>。</li>
+                  <li>按提示输入接口地址和 API 密钥。脚本会先备份旧文件，再写入 <code>~/.codex/config.toml</code>，并把密钥保存为仅 Codex 读取的 <code>QINGBOX_API_KEY</code>。它不会修改 <code>OPENAI_API_KEY</code> 或 <code>OPENAI_BASE_URL</code>。完成后重新打开终端，再运行 <code>codex</code>。</li>
                 </ol>
               )}
               {os === "linux" && (
@@ -158,13 +157,13 @@ export function FeaturedDownload() {
                     在下载目录运行：
                     <code>chmod +x qingbox-setup-linux.sh && ./qingbox-setup-linux.sh</code>
                   </li>
-                  <li>按提示输入 API Key。脚本会先备份旧文件，再写入 <code>~/.codex/config.toml</code>，并把密钥保存为仅 Codex 读取的 <code>QINGBOX_API_KEY</code>。它不会修改 <code>OPENAI_API_KEY</code> 或 <code>OPENAI_BASE_URL</code>。</li>
+                  <li>按提示输入接口地址和 API 密钥。脚本会先备份旧文件，再写入 <code>~/.codex/config.toml</code>，并把密钥保存为仅 Codex 读取的 <code>QINGBOX_API_KEY</code>。它不会修改 <code>OPENAI_API_KEY</code> 或 <code>OPENAI_BASE_URL</code>。</li>
                   <li>完成后重新打开终端，再运行 <code>codex</code>。</li>
                 </ol>
               )}
               <p>
-                脚本会把 Codex 的接口地址设为 <code>{siteConfig.apiBaseUrl}</code>，默认模型设为 <code>{siteConfig.defaultModel}</code>。
-                之后运行 Codex 时，密钥、对话和 Codex 读取的文件会发送给{siteConfig.operatorName}，由 api.qydw.men 接收。该地址不是 DeepSeek 或 OpenAI 的官方接口。
+                脚本会请你填写自己的接口地址，并把默认模型设为 <code>{siteConfig.defaultModel}</code>。
+                之后运行 Codex 时，API 密钥、对话和 Codex 读取的文件会发送到你填写的接口地址。
               </p>
               {hash ? (
                 <p className="hash">

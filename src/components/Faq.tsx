@@ -4,7 +4,7 @@ import { siteConfig } from "../config/siteConfig";
 const faqs = [
   {
     q: "DeepSeek 需要单独下载安装吗？",
-    a: "DeepSeek 模型本身不用单独安装。想用官方助手时，可以在下载区安装 DeepSeek Harness 桌面端，或运行 npx @deepseek-ai/dsh web。安装 Codex 后，用 QingBox 密钥完成配置，也可以在 Codex 里调用 DeepSeek。",
+    a: "DeepSeek 模型本身不用单独安装。想用官方助手时，可以在下载区安装 DeepSeek Harness 桌面端，或运行 npx @deepseek-ai/dsh web。安装 Codex 后，填写你自己的接口地址和 API 密钥，也可以在 Codex 里调用 DeepSeek。",
   },
   {
     q: "我应该先装 QingBox 脚本，还是先装 Codex？",
@@ -24,19 +24,19 @@ const faqs = [
   },
   {
     q: "调用时提示 401 或密钥无效？",
-    a: "重新复制后台密钥，确认没有多余空格。Codex 读取的是新终端里的环境变量，配置完成后必须关闭旧窗口，再重新运行一键脚本或检查密钥。",
+    a: "重新复制控制台里的 API 密钥，确认没有多余空格。Codex 读取的是新终端里的环境变量，配置完成后必须关闭旧窗口，再重新运行一键脚本或检查密钥。",
   },
   {
     q: "可以同时接入千问吗？",
-    a: `可以。接口地址和密钥通常与 DeepSeek 相同，把模型名换成后台提供的千问名称即可。文档里的示例模型名是 ${siteConfig.qwenModel}，以后台实际名称为准。`,
+    a: `可以。接口地址和 API 密钥按你使用的服务填写，把模型名换成控制台提供的千问名称即可。文档里的示例模型名是 ${siteConfig.qwenModel}，以控制台实际名称为准。`,
   },
   {
     q: "密钥可以发给别人帮我配置吗？",
-    a: "不可以。拿到密钥的人可以消耗你的额度。请只在自己的电脑上输入。如果不小心泄露，立即到中转站后台作废旧密钥并创建新密钥。",
+    a: "不可以。拿到密钥的人可以消耗你的额度。请只在自己的电脑上输入。如果不小心泄露，立即到控制台作废旧密钥并创建新密钥。",
   },
   {
     q: "一键脚本会改掉电脑上其他软件的 OpenAI 设置吗？",
-    a: `不会。脚本只写入 Codex 配置，并把密钥保存为 QINGBOX_API_KEY。它不会修改 OPENAI_API_KEY 或 OPENAI_BASE_URL。之后运行 Codex 时，密钥、对话和 Codex 读取的文件会发送给${siteConfig.operatorName}，由 ${siteConfig.apiBaseUrl} 接收。这个地址不是 DeepSeek 或 OpenAI 的官方接口。`,
+    a: "不会。脚本只写入 Codex 配置，并把密钥保存为 QINGBOX_API_KEY。它不会修改 OPENAI_API_KEY 或 OPENAI_BASE_URL。之后运行 Codex 时，API 密钥、对话和 Codex 读取的文件会发送到你填写的接口地址。",
   },
 ];
 
@@ -95,12 +95,14 @@ export function Footer() {
         <p>{siteConfig.brandSubtitle}</p>
       </div>
       <div>
-        <p>
-          中转站后台：
-          <a href={siteConfig.consoleUrl} target="_blank" rel="noopener noreferrer">
-            {siteConfig.consoleUrl}
-          </a>
-        </p>
+        {siteConfig.consoleUrl ? (
+          <p>
+            控制台：
+            <a href={siteConfig.consoleUrl} target="_blank" rel="noopener noreferrer">
+              {siteConfig.consoleUrl}
+            </a>
+          </p>
+        ) : null}
         {siteConfig.support.email ? (
           <p>
             支持邮箱：
@@ -108,7 +110,7 @@ export function Footer() {
           </p>
         ) : null}
         <p>{siteConfig.support.hours}</p>
-        <p>{siteConfig.relayDisclosure}</p>
+        <p>配置时请填写你自己的接口地址和 API 密钥。配置完成后，API 密钥、对话和 Codex 读取的文件会发送到你填写的接口地址。</p>
       </div>
       <p className="footer-note">
         本页提供安装说明和 QingBox 配置脚本。Codex、Claude Code、DeepSeek、千问等名称与软件归各自权利人所有。请只从本页列出的官方渠道下载第三方软件。
