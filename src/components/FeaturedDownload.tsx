@@ -163,7 +163,7 @@ export function FeaturedDownload() {
               )}
               <p>
                 脚本会把 Codex 的接口地址设为 <code>{siteConfig.apiBaseUrl}</code>，默认模型设为 <code>{siteConfig.defaultModel}</code>。
-                这个文档站不会收集密钥。之后运行 Codex 时，Codex 会把密钥、对话和它读取的文件发送到这个 QingBox 中转地址。该地址不是 DeepSeek 或 OpenAI 的官方接口。
+                这个文档站不会收集密钥。之后运行 Codex 时，Codex 会把密钥、对话和它读取的文件发送到这个 QingBox 中转地址。{siteConfig.operatorNotice}该地址不是 DeepSeek 或 OpenAI 的官方接口。
               </p>
               {hash ? (
                 <p className="hash">

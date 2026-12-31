@@ -62,6 +62,10 @@ export const siteConfig = {
    */
   apiBaseUrl: "https://api.qydw.men/v1",
 
+  /** 页面和配置脚本里写明的接口运营方。 */
+  operatorName: "晴幼个人（QingBox）",
+  operatorNotice: "api.qydw.men 由晴幼个人（QingBox）运营。",
+
   /** 一键脚本默认写入的模型名。以后后台模型名变了，只改这里。 */
   defaultModel: "deepseek-chat",
 
@@ -115,7 +119,7 @@ export const siteConfig = {
     title: "下载 QingBox 一键配置工具",
     badge: "推荐先安装",
     summary:
-      "先下载对应系统的一键配置脚本。脚本只在本机配置 Codex：写入接口地址，并把密钥保存为仅 Codex 读取的 QINGBOX_API_KEY。这个文档站不会收集密钥。之后运行 Codex 时，Codex 会把密钥、对话和它读取的文件发送到 QingBox 中转地址。该地址不是 DeepSeek 或 OpenAI 的官方接口。脚本不会修改其他软件使用的 OPENAI_API_KEY 或 OPENAI_BASE_URL。",
+      "先下载对应系统的一键配置脚本。脚本只在本机配置 Codex：写入接口地址，并把密钥保存为仅 Codex 读取的 QINGBOX_API_KEY。这个文档站不会收集密钥。之后运行 Codex 时，Codex 会把密钥、对话和它读取的文件发送到 QingBox 中转地址。api.qydw.men 由晴幼个人（QingBox）运营。该地址不是 DeepSeek 或 OpenAI 的官方接口。脚本不会修改其他软件使用的 OPENAI_API_KEY 或 OPENAI_BASE_URL。",
     /**
      * 以后如果有图形安装包，把对应芯片的 url 从 null 改成真实下载地址。
      * 页面会优先展示安装包按钮，脚本仍保留为备用方式。

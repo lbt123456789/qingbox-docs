@@ -108,7 +108,7 @@ function ClientCard({ id }: { id: ClientId }) {
             <p className="guide-line">
               启动后会打开本机页面。若要接入 QingBox，在设置里添加自定义模型接口，地址填{" "}
               <code>{siteConfig.apiBaseUrl}</code>
-              ，协议选 OpenAI Chat Completions，再填入 QingBox 密钥。这个地址是 QingBox 中转，不是 DeepSeek 官方接口。接入后，Harness 会把密钥、对话和它读取的文件发送到该地址。
+              ，协议选 OpenAI Chat Completions，再填入 QingBox 密钥。{siteConfig.operatorNotice}这个地址是 QingBox 中转，不是 DeepSeek 官方接口。接入后，Harness 会把密钥、对话和它读取的文件发送到该地址。
             </p>
           </div>
         )}

@@ -45,7 +45,7 @@ npm run sync-scripts
 - `public/downloads/qingbox-setup-linux.sh`
 - `public/downloads/checksums.json`
 
-这些脚本只在用户自己的电脑上询问 API Key，并写入 Codex 配置和 `QINGBOX_API_KEY`。它们不会修改 `OPENAI_API_KEY` 或 `OPENAI_BASE_URL`。文档站不会收集密钥。之后运行 Codex 时，Codex 会把密钥、对话和它读取的文件发送到配置中的 QingBox 中转地址。该地址不是 DeepSeek 或 OpenAI 的官方接口。
+这些脚本只在用户自己的电脑上询问 API Key，并写入 Codex 配置和 `QINGBOX_API_KEY`。它们不会修改 `OPENAI_API_KEY` 或 `OPENAI_BASE_URL`。文档站不会收集密钥。之后运行 Codex 时，Codex 会把密钥、对话和它读取的文件发送到配置中的 QingBox 中转地址。`api.qydw.men` 由晴幼个人（QingBox）运营。该地址不是 DeepSeek 或 OpenAI 的官方接口。
 
 ## 页面结构
 

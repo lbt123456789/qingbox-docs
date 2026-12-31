@@ -30,6 +30,7 @@ const providerName = siteConfig.providerName;
 const envKey = siteConfig.envKeyName;
 const wireApi = siteConfig.wireApi;
 const consoleUrl = siteConfig.consoleUrl;
+const operatorNotice = siteConfig.operatorNotice;
 const version = siteConfig.versions.qingboxScript;
 
 function unixScript(osLabel) {
@@ -59,6 +60,7 @@ echo "  3. 写入 Codex 配置，默认接口地址是 ${baseUrl}"
 echo "  4. 把密钥保存为仅 Codex 读取的 ${envKey}"
 echo
 echo "这个文档站不会收集这把密钥。之后运行 Codex 时，Codex 会把密钥、对话和它读取的文件发送到上述接口地址。"
+echo "${operatorNotice}"
 echo "该地址是 QingBox 中转，不是 DeepSeek 或 OpenAI 的官方接口。"
 echo "脚本不会修改 OPENAI_API_KEY 或 OPENAI_BASE_URL。"
 echo "还没有密钥？请先打开中转站后台：${consoleUrl}"
@@ -182,6 +184,7 @@ echo "  默认模型：\${MODEL}"
 echo "  本地密钥变量：\${ENV_KEY_NAME}"
 echo "未修改 OPENAI_API_KEY 或 OPENAI_BASE_URL。"
 echo "之后运行 Codex 时，Codex 会把密钥、对话和它读取的文件发送到 \${BASE_URL}。"
+echo "${operatorNotice}"
 echo "该地址是 QingBox 中转，不是 DeepSeek 或 OpenAI 的官方接口。"
 echo
 echo "请关闭当前终端，再打开一个新终端，然后运行："
@@ -218,6 +221,7 @@ Write-Host "本脚本只配置 Codex，不会改动其他软件的 OpenAI 设置
 Write-Host "它会备份已有 Codex 配置，写入接口地址，并把密钥保存为仅 Codex 读取的 $EnvKeyName。"
 Write-Host "默认接口地址：$BaseUrl"
 Write-Host "这个文档站不会收集这把密钥。之后运行 Codex 时，Codex 会把密钥、对话和它读取的文件发送到该接口地址。"
+Write-Host "${operatorNotice}"
 Write-Host "该地址是 QingBox 中转，不是 DeepSeek 或 OpenAI 的官方接口。"
 Write-Host "脚本不会修改 OPENAI_API_KEY 或 OPENAI_BASE_URL。"
 Write-Host "还没有密钥？请先打开：$ConsoleUrl"
@@ -317,6 +321,7 @@ Write-Host "  默认模型：$Model"
 Write-Host "  本地密钥变量：$EnvKeyName"
 Write-Host "未修改 OPENAI_API_KEY 或 OPENAI_BASE_URL。"
 Write-Host "之后运行 Codex 时，Codex 会把密钥、对话和它读取的文件发送到 $BaseUrl。"
+Write-Host "${operatorNotice}"
 Write-Host "该地址是 QingBox 中转，不是 DeepSeek 或 OpenAI 的官方接口。"
 Write-Host ""
 Write-Host "请关闭当前窗口，再打开一个新的终端，然后运行："

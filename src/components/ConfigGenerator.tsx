@@ -55,7 +55,7 @@ export function ConfigGenerator() {
         <img src="/brand/qingbox-logo-128.png" alt="" width={36} height={36} />
         <div>
           <h4 id="generator-title">Codex 配置一键生成器</h4>
-          <p>粘贴密钥并选择模型后，下面会立刻生成可复制的配置。仅在当前浏览器本地生成，这个文档站不会收集密钥。环境变量只设置 QINGBOX_API_KEY，供 Codex 读取，不会改写其他软件使用的 OPENAI_API_KEY。之后运行 Codex 时，Codex 会把密钥、对话和它读取的文件发送到配置里写明的 QingBox 中转地址。该地址不是 DeepSeek 或 OpenAI 的官方接口。</p>
+          <p>粘贴密钥并选择模型后，下面会立刻生成可复制的配置。仅在当前浏览器本地生成，这个文档站不会收集密钥。环境变量只设置 QINGBOX_API_KEY，供 Codex 读取，不会改写其他软件使用的 OPENAI_API_KEY。之后运行 Codex 时，Codex 会把密钥、对话和它读取的文件发送到配置里写明的 QingBox 中转地址。{siteConfig.operatorNotice}该地址不是 DeepSeek 或 OpenAI 的官方接口。</p>
         </div>
       </div>
 
