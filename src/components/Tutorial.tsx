@@ -87,7 +87,7 @@ export function Tutorial() {
 
       <article className="step-article" id="step-4">
         <h3>4. 安装 Codex / 客户端</h3>
-        <p>两条路选一条即可。想按本文验证调用，优先安装 Codex CLI。不想先用命令行，可以安装 Codex 桌面端。</p>
+        <p>两条路选一条即可。想按本文验证调用，优先安装 Codex CLI。不想先用命令行，可以安装 Codex 桌面端。如果改用 DeepSeek Harness 或 Claude Code，到上方对应的下载卡片安装即可。</p>
         <p>命令安装 Codex CLI：</p>
         <CommandBlock command="npm install -g @openai/codex" />
         <p>安装完成后检查版本：</p>
@@ -106,7 +106,7 @@ export function Tutorial() {
         <p>
           这一步把 QingBox 密钥和接口地址交给 Codex。推荐直接运行刚才下载的一键脚本。脚本会写入 Codex 配置，默认模型是
           <code> {siteConfig.defaultModel} </code>
-          。网站不会收到密钥。脚本只设置 QINGBOX_API_KEY，不会修改其他软件使用的 OPENAI_API_KEY 或 OPENAI_BASE_URL。之后运行 Codex 时，Codex 会把密钥发送到下面的接口地址。
+          。这个文档站不会收集密钥。脚本只设置 QINGBOX_API_KEY，不会修改其他软件使用的 OPENAI_API_KEY 或 OPENAI_BASE_URL。之后运行 Codex 时，Codex 会把密钥、对话和它读取的文件发送到下面的 QingBox 中转地址。该地址不是 DeepSeek 或 OpenAI 的官方接口。
         </p>
         <p>脚本会写入下面这些值。如果需要手动核对，可以直接复制：</p>
         <ul>

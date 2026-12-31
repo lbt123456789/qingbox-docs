@@ -67,7 +67,8 @@ export const faqSearchItems: SearchItem[] = [
 export const searchIndex: SearchItem[] = [
   { id: "quick-start", label: "快速开始", hint: "从下载工具开始", keywords: "开始 新手" },
   { id: "download", label: "软件下载", hint: "QingBox 脚本与常用客户端", keywords: "下载 windows macos linux 芯片" },
-  { id: "clients", label: "常用 AI 软件", hint: "Codex CLI、Codex 桌面端、Claude Code", keywords: "codex claude 下载" },
+  { id: "clients", label: "常用 AI 软件", hint: "Codex、DeepSeek Harness、Claude Code", keywords: "codex harness dsh claude 下载" },
+  { id: "client-harness", label: "DeepSeek Harness", hint: "桌面端与本地网页版", keywords: "deepseek harness dsh npx 下载" },
   {
     id: "config-generator",
     label: "Codex 配置一键生成器",

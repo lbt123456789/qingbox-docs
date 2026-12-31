@@ -4,7 +4,7 @@ import { siteConfig } from "../config/siteConfig";
 const faqs = [
   {
     q: "DeepSeek 需要单独下载安装吗？",
-    a: "不需要。DeepSeek 是模型服务。安装 Codex 后，用 QingBox 密钥完成配置，就可以在 Codex 里调用 DeepSeek。",
+    a: "DeepSeek 模型本身不用单独安装。想用官方助手时，可以在下载区安装 DeepSeek Harness 桌面端，或运行 npx @deepseek-ai/dsh web。安装 Codex 后，用 QingBox 密钥完成配置，也可以在 Codex 里调用 DeepSeek。",
   },
   {
     q: "我应该先装 QingBox 脚本，还是先装 Codex？",
@@ -20,7 +20,7 @@ const faqs = [
   },
   {
     q: "为什么要区分 Intel、Apple 芯片和 ARM？",
-    a: "安装包和芯片架构必须匹配。选错时，软件可能无法安装，或打开后立即退出。不确定时，先按页面上的“如何确认自己的芯片类型”检查一次。",
+    a: "安装包和芯片架构必须匹配。选错时，软件可能无法安装，或打开后立即退出。不确定时，打开下载卡片里的“不确定电脑芯片类型？点这里看 3 秒查法”。",
   },
   {
     q: "调用时提示 401 或密钥无效？",
@@ -36,7 +36,7 @@ const faqs = [
   },
   {
     q: "一键脚本会改掉电脑上其他软件的 OpenAI 设置吗？",
-    a: `不会。脚本只写入 Codex 配置，并把密钥保存为 QINGBOX_API_KEY。它不会修改 OPENAI_API_KEY 或 OPENAI_BASE_URL。网站不会收到密钥。之后运行 Codex 时，Codex 会把密钥发送到 ${siteConfig.apiBaseUrl}。`,
+    a: `不会。脚本只写入 Codex 配置，并把密钥保存为 QINGBOX_API_KEY。它不会修改 OPENAI_API_KEY 或 OPENAI_BASE_URL。这个文档站不会收集密钥。之后运行 Codex 时，Codex 会把密钥、对话和它读取的文件发送到 ${siteConfig.apiBaseUrl}。这个地址是 QingBox 中转，不是 DeepSeek 或 OpenAI 的官方接口。`,
   },
 ];
 

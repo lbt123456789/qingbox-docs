@@ -9,20 +9,14 @@ import { ChipGuide } from "./ChipGuide";
 import { CommandBlock } from "./CopyButton";
 import { OsIcon } from "./icons";
 
-const tabs: Array<{ id: ClientId; label: string }> = [
-  { id: "codex", label: "Codex CLI 与桌面端" },
-  { id: "claude", label: "Claude Code" },
-];
-
+const clientOrder: ClientId[] = ["codex", "harness", "claude"];
 const osOrder: OsId[] = ["windows", "macos", "linux"];
 
-export function ClientDownloads() {
-  const [tab, setTab] = useState<ClientId>("codex");
+function ClientCard({ id }: { id: ClientId }) {
+  const client = siteConfig.clients[id];
   const [os, setOs] = useState<OsId>("windows");
-  const [chip, setChip] = useState("x64");
-
-  const client = siteConfig.clients[tab];
   const group = client.groups.find((item) => item.os === os) ?? client.groups[0];
+  const [chip, setChip] = useState(group.chips[0]?.id ?? "x64");
   const selectedChip = group.chips.find((item) => item.id === chip) ?? group.chips[0];
 
   function changeOs(next: OsId) {
@@ -31,88 +25,50 @@ export function ClientDownloads() {
     setChip(nextGroup?.chips[0]?.id ?? "x64");
   }
 
-  function changeTab(next: ClientId) {
-    setTab(next);
-    const nextClient = siteConfig.clients[next];
-    const nextGroup = nextClient.groups.find((item) => item.os === os) ?? nextClient.groups[0];
-    setChip(nextGroup.chips[0]?.id ?? "x64");
-  }
-
   return (
-    <section className="clients" id="clients" aria-labelledby="clients-title">
-      <div className="section-heading">
-        <p className="eyebrow">桌面端离线安装包</p>
-        <h2 id="clients-title">常用 AI 软件与离线安装包</h2>
-        <p>先选软件，再选系统和芯片。下载链接都来自对应软件的官方发布渠道，版本号集中写在配置文件中。</p>
-      </div>
+    <article className="client-card" id={`client-${id}`} aria-labelledby={`client-${id}-title`}>
+      <div className="client-body">
+        <div className="client-intro">
+          <h3 id={`client-${id}-title`}>
+            {client.name}
+            {"badge" in client && typeof client.badge === "string" ? (
+              <span className="badge badge-mint">{client.badge}</span>
+            ) : null}
+          </h3>
+          <p>{client.blurb}</p>
+        </div>
 
-      <div className="callout callout-tip">
-        <strong>新手先看这一句</strong>
-        <p>
-          DeepSeek 是模型接口，不是需要单独安装的聊天软件。你不用再下载一个叫 DeepSeek 的客户端。
-          安装 Codex 后，用 QingBox 一键脚本写入 API Key 和接口地址
-          <code> {siteConfig.apiBaseUrl} </code>
-          ，就可以在 Codex 里使用 DeepSeek。
-        </p>
-      </div>
-
-      <div className="client-card">
-        <div className="client-tabs" role="tablist" aria-label="选择软件">
-          {tabs.map((item) => (
+        <div className="os-switch compact" role="tablist" aria-label={`选择${client.shortName}的系统`}>
+          {osOrder.map((item) => (
             <button
-              key={item.id}
+              key={item}
               type="button"
-              role="tab"
-              aria-selected={tab === item.id}
-              className={tab === item.id ? "is-selected" : ""}
-              onClick={() => changeTab(item.id)}
+              className={os === item ? "is-selected" : ""}
+              onClick={() => changeOs(item)}
             >
-              {item.label}
+              <OsIcon os={item} />
+              <span>{osLabels[item]}</span>
             </button>
           ))}
         </div>
 
-        <div className="client-body">
-          <div className="client-intro">
-            <h3>
-              {client.name}
-              {"badge" in client && typeof client.badge === "string" ? (
-                <span className="badge badge-mint">{client.badge}</span>
-              ) : null}
-            </h3>
-            <p>{client.blurb}</p>
-          </div>
+        <div className="chip-row">
+          {group.chips.map((item) => (
+            <button
+              key={item.id}
+              type="button"
+              className={selectedChip.id === item.id ? "chip is-selected" : "chip"}
+              onClick={() => setChip(item.id)}
+            >
+              <strong>{item.label}</strong>
+              <span>{item.hint}</span>
+            </button>
+          ))}
+        </div>
 
-          <div className="os-switch compact" role="tablist" aria-label="选择客户端系统">
-            {osOrder.map((item) => (
-              <button
-                key={item}
-                type="button"
-                className={os === item ? "is-selected" : ""}
-                onClick={() => changeOs(item)}
-              >
-                <OsIcon os={item} />
-                <span>{osLabels[item]}</span>
-              </button>
-            ))}
-          </div>
+        <ChipGuide os={os} />
 
-          <div className="chip-row">
-            {group.chips.map((item) => (
-              <button
-                key={item.id}
-                type="button"
-                className={selectedChip.id === item.id ? "chip is-selected" : "chip"}
-                onClick={() => setChip(item.id)}
-              >
-                <strong>{item.label}</strong>
-                <span>{item.hint}</span>
-              </button>
-            ))}
-          </div>
-
-          <ChipGuide os={os} />
-
+        {selectedChip.downloads.length > 0 ? (
           <div className="download-list">
             {selectedChip.downloads.map((item) => (
               <a key={item.url + item.label} className="download-item" href={item.url} target="_blank" rel="noopener noreferrer">
@@ -124,31 +80,68 @@ export function ClientDownloads() {
               </a>
             ))}
           </div>
+        ) : (
+          <p className="guide-line">这个系统和芯片暂时没有官方桌面安装包，请使用下面的命令启动。</p>
+        )}
 
-          {"guide" in group && group.guide && group.guideUrl ? (
+        {"guide" in group && group.guide && group.guideUrl ? (
+          <p className="guide-line">
+            {group.guide}{" "}
+            <a href={group.guideUrl} target="_blank" rel="noopener noreferrer">
+              打开说明页
+            </a>
+          </p>
+        ) : null}
+
+        {id === "codex" && (
+          <div className="command-stack">
+            <p>也可以用命令安装 Codex CLI，版本参考 {siteConfig.versions.codexCli}：</p>
+            <CommandBlock command={siteConfig.clients.codex.cliInstall[os]} />
+            <CommandBlock command={siteConfig.clients.codex.cliInstall.npm} />
+          </div>
+        )}
+
+        {id === "harness" && (
+          <div className="command-stack">
+            <p>也可以安装 Node.js 后，用这条命令打开本地网页版：</p>
+            <CommandBlock command={siteConfig.clients.harness.webCommand} />
             <p className="guide-line">
-              {group.guide}{" "}
-              <a href={group.guideUrl} target="_blank" rel="noopener noreferrer">
-                打开说明页
-              </a>
+              启动后会打开本机页面。若要接入 QingBox，在设置里添加自定义模型接口，地址填{" "}
+              <code>{siteConfig.apiBaseUrl}</code>
+              ，协议选 OpenAI Chat Completions，再填入 QingBox 密钥。这个地址是 QingBox 中转，不是 DeepSeek 官方接口。接入后，Harness 会把密钥、对话和它读取的文件发送到该地址。
             </p>
-          ) : null}
+          </div>
+        )}
 
-          {tab === "codex" && (
-            <div className="command-stack">
-              <p>也可以用命令安装 Codex CLI，版本参考 {siteConfig.versions.codexCli}：</p>
-              <CommandBlock command={siteConfig.clients.codex.cliInstall[os]} />
-              <CommandBlock command={siteConfig.clients.codex.cliInstall.npm} />
-            </div>
-          )}
+        {id === "claude" && (
+          <div className="command-stack">
+            <p>Claude Code 命令行安装：</p>
+            <CommandBlock command={siteConfig.clients.claude.cliInstall[os]} />
+          </div>
+        )}
+      </div>
+    </article>
+  );
+}
 
-          {tab === "claude" && (
-            <div className="command-stack">
-              <p>Claude Code 命令行安装：</p>
-              <CommandBlock command={siteConfig.clients.claude.cliInstall[os]} />
-            </div>
-          )}
-        </div>
+export function ClientDownloads() {
+  return (
+    <section className="clients" id="clients" aria-labelledby="clients-title">
+      <div className="section-heading">
+        <p className="eyebrow">桌面端与命令行</p>
+        <h2 id="clients-title">常用 AI 软件</h2>
+        <p>每个软件单独一块。先选系统和芯片，再下载对应安装包。链接都来自官方发布渠道。</p>
+      </div>
+
+      <div className="callout callout-tip">
+        <strong>把 Codex 安装好，并接入 DeepSeek</strong>
+        <p>可以先安装 Codex，再用 QingBox 接入 DeepSeek；也可以直接在下面安装 DeepSeek Harness 或 Claude Code。</p>
+      </div>
+
+      <div className="client-stack">
+        {clientOrder.map((id) => (
+          <ClientCard key={id} id={id} />
+        ))}
       </div>
     </section>
   );

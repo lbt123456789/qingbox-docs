@@ -8,13 +8,14 @@ const titles: Record<OsId, string> = {
 
 export function ChipGuide({ os }: { os: OsId }) {
   return (
-    <aside className="chip-guide" aria-label={titles[os]}>
+    <details className="chip-guide">
+      <summary>不确定电脑芯片类型？点这里看 3 秒查法</summary>
       <strong>{titles[os]}</strong>
       <ol>
         {siteConfig.chipCheck[os].map((line) => (
           <li key={line}>{line}</li>
         ))}
       </ol>
-    </aside>
+    </details>
   );
 }

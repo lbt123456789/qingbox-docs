@@ -115,7 +115,7 @@ export const siteConfig = {
     title: "下载 QingBox 一键配置工具",
     badge: "推荐先安装",
     summary:
-      "先下载对应系统的一键配置脚本。脚本只在本机配置 Codex：写入接口地址，并把密钥保存为仅 Codex 读取的 QINGBOX_API_KEY。网站不会收到密钥。之后运行 Codex 时，请求会发到下方写明的接口地址。脚本不会修改其他软件使用的 OPENAI_API_KEY 或 OPENAI_BASE_URL。",
+      "先下载对应系统的一键配置脚本。脚本只在本机配置 Codex：写入接口地址，并把密钥保存为仅 Codex 读取的 QINGBOX_API_KEY。这个文档站不会收集密钥。之后运行 Codex 时，Codex 会把密钥、对话和它读取的文件发送到 QingBox 中转地址。该地址不是 DeepSeek 或 OpenAI 的官方接口。脚本不会修改其他软件使用的 OPENAI_API_KEY 或 OPENAI_BASE_URL。",
     /**
      * 以后如果有图形安装包，把对应芯片的 url 从 null 改成真实下载地址。
      * 页面会优先展示安装包按钮，脚本仍保留为备用方式。
@@ -209,7 +209,7 @@ export const siteConfig = {
   clients: {
     codex: {
       id: "codex",
-      name: "Codex CLI 与 Codex 桌面端",
+      name: "Codex（CLI 与桌面端）",
       shortName: "Codex",
       blurb: "命令行适合按文档一步步验证；桌面端适合不想先学终端的用户。两者都可以在配置后使用 DeepSeek。",
       cliInstall: {
@@ -324,6 +324,116 @@ export const siteConfig = {
           ],
           guide: "Linux 桌面端如官方页面提供安装方式，以该页面为准。",
           guideUrl: "https://chatgpt.com/download/",
+        },
+      ] satisfies OsDownloadGroup[],
+    },
+
+    harness: {
+      id: "harness",
+      name: "DeepSeek Harness（桌面端与 Web）",
+      shortName: "DeepSeek Harness",
+      badge: "官方开源",
+      blurb:
+        "DeepSeek Harness（dsh）是 DeepSeek 官方开源的 AI 助手。桌面端可直接安装；也可以用命令在本机打开网页版。它支持 OpenAI 兼容接口，可以接到 QingBox。",
+      webCommand: "npx @deepseek-ai/dsh web",
+      groups: [
+        {
+          os: "windows",
+          chips: [
+            {
+              id: "x64",
+              label: "Intel / AMD x64",
+              hint: "官方桌面端目前提供 Windows x64 安装包。",
+              downloads: [
+                {
+                  label: "DeepSeek Harness 桌面端",
+                  url: "https://download.deepseek.com/desktop/dsh-latest-windows-x64.exe",
+                  note: "官方 download.deepseek.com 安装包，适用于 Windows 10 或更高版本。",
+                },
+                {
+                  label: "打开官方下载页",
+                  url: "https://www.deepseek.com/download/",
+                },
+              ],
+            },
+            {
+              id: "arm64",
+              label: "ARM64",
+              hint: "官方桌面端暂未提供 Windows ARM 安装包，请改用下面的网页命令。",
+              downloads: [
+                {
+                  label: "打开官方下载页",
+                  url: "https://www.deepseek.com/download/",
+                },
+              ],
+            },
+          ],
+        },
+        {
+          os: "macos",
+          chips: [
+            {
+              id: "arm64",
+              label: "Apple 芯片 M1–M4",
+              hint: "官方桌面端面向 Apple 芯片，需要 macOS 13 或更高版本。",
+              downloads: [
+                {
+                  label: "DeepSeek Harness 桌面端",
+                  url: "https://download.deepseek.com/desktop/dsh-latest-macos-arm64.dmg",
+                  note: "官方 download.deepseek.com 安装包。打开后把应用拖到“应用程序”。",
+                },
+                {
+                  label: "打开官方下载页",
+                  url: "https://www.deepseek.com/download/",
+                },
+              ],
+            },
+            {
+              id: "x64",
+              label: "Intel 芯片",
+              hint: "官方说明 Intel Mac 暂不支持桌面端，请改用下面的网页命令。",
+              downloads: [
+                {
+                  label: "打开官方下载页",
+                  url: "https://www.deepseek.com/download/",
+                },
+              ],
+            },
+          ],
+        },
+        {
+          os: "linux",
+          chips: [
+            {
+              id: "x64",
+              label: "x86_64",
+              hint: "官方提供 Linux x64 AppImage。下载后赋予执行权限再打开。",
+              downloads: [
+                {
+                  label: "DeepSeek Harness AppImage",
+                  url: "https://download.deepseek.com/desktop/dsh-latest-linux-x64.AppImage",
+                  note: "下载后运行 chmod +x，再启动该文件。",
+                },
+                {
+                  label: "打开官方下载页",
+                  url: "https://www.deepseek.com/download/",
+                },
+              ],
+            },
+            {
+              id: "arm64",
+              label: "ARM64",
+              hint: "官方桌面端暂未提供 Linux ARM 安装包，请改用下面的网页命令。",
+              downloads: [
+                {
+                  label: "打开官方下载页",
+                  url: "https://www.deepseek.com/download/",
+                },
+              ],
+            },
+          ],
+          guide: "网页版和桌面端的模型设置说明见官方文档。",
+          guideUrl: "https://deepseek-harness.github.io/deepseek-harness/",
         },
       ] satisfies OsDownloadGroup[],
     },
