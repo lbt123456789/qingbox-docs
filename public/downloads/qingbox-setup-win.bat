@@ -1,6 +1,6 @@
 ﻿@echo off
 chcp 65001 >nul
-title QingBox 一键配置工具
+title Lumi 一键配置工具
 powershell -NoProfile -ExecutionPolicy Bypass -Command "iex ((Get-Content -LiteralPath '%~f0' -Encoding UTF8 | Select-Object -Skip 5) -join [char]10)"
 exit /b
 $ErrorActionPreference = "Stop"
@@ -9,14 +9,14 @@ $OutputEncoding = [System.Text.Encoding]::UTF8
 
 $BaseUrl = ""
 $Model = "deepseek-chat"
-$ProviderId = "qingbox"
-$ProviderName = "QingBox"
-$EnvKeyName = "QINGBOX_API_KEY"
+$ProviderId = "lumi"
+$ProviderName = "Lumi"
+$EnvKeyName = "LUMI_API_KEY"
 $WireApi = "chat"
 $ExampleUrl = "https://your-api-endpoint.example.com/v1"
 
 Write-Host "========================================"
-Write-Host " QingBox 一键配置工具  v1.0.0"
+Write-Host " Lumi 一键配置工具  v1.1.0"
 Write-Host " 系统：Windows"
 Write-Host "========================================"
 Write-Host ""
@@ -96,7 +96,7 @@ if (Test-Path $configFile) {
 }
 
 $config = @"
-# 由 QingBox 一键配置工具生成。如需恢复，请使用同目录下的 .bak 备份。
+# 由 Lumi 一键配置工具生成。如需恢复，请使用同目录下的 .bak 备份。
 model = "$Model"
 model_provider = "$ProviderId"
 
@@ -110,15 +110,21 @@ wire_api = "$WireApi"
 $utf8 = New-Object System.Text.UTF8Encoding $false
 [System.IO.File]::WriteAllText($configFile, $config.Replace("`r`n", "`n") + "`n", $utf8)
 
-$qingboxDir = Join-Path $env:USERPROFILE ".qingbox"
-New-Item -ItemType Directory -Force -Path $qingboxDir | Out-Null
+$lumiDir = Join-Path $env:USERPROFILE ".lumi"
+New-Item -ItemType Directory -Force -Path $lumiDir | Out-Null
 $existingKey = [Environment]::GetEnvironmentVariable($EnvKeyName, "User")
+if ([string]::IsNullOrEmpty($existingKey)) {
+  $legacyKey = [Environment]::GetEnvironmentVariable("QINGBOX_API_KEY", "User")
+  if (-not [string]::IsNullOrEmpty($legacyKey)) {
+    $existingKey = $legacyKey
+  }
+}
 if (-not [string]::IsNullOrEmpty($existingKey)) {
   $stamp = Get-Date -Format "yyyyMMddHHmmss"
-  $keyBackup = Join-Path $qingboxDir "env-backup-$stamp.txt"
+  $keyBackup = Join-Path $lumiDir "env-backup-$stamp.txt"
   $utf8Backup = New-Object System.Text.UTF8Encoding $false
   [System.IO.File]::WriteAllText($keyBackup, "$EnvKeyName=$existingKey`n", $utf8Backup)
-  Write-Host "已备份原有 $EnvKeyName 到：$keyBackup"
+  Write-Host "已备份原有密钥到：$keyBackup"
 }
 
 [Environment]::SetEnvironmentVariable($EnvKeyName, $apiKey, "User")

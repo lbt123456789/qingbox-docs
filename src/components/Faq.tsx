@@ -7,8 +7,8 @@ const faqs = [
     a: "DeepSeek 模型本身不用单独安装。想用官方助手时，可以在下载区安装 DeepSeek Harness 桌面端，或运行 npx @deepseek-ai/dsh web。安装 Codex 后，填写你自己的接口地址和 API 密钥，也可以在 Codex 里调用 DeepSeek。",
   },
   {
-    q: "我应该先装 QingBox 脚本，还是先装 Codex？",
-    a: "建议先下载 QingBox 脚本，再获取密钥，然后安装 Codex。脚本可以在 Codex 安装前先写好配置，装好后再打开终端验证。",
+    q: "我应该先装 Lumi 脚本，还是先装 Codex？",
+    a: "建议先下载 Lumi 脚本，再获取密钥，然后安装 Codex。脚本可以在 Codex 安装前先写好配置，装好后再打开终端验证。",
   },
   {
     q: "Windows 双击脚本后窗口一闪就消失？",
@@ -36,7 +36,7 @@ const faqs = [
   },
   {
     q: "一键脚本会改掉电脑上其他软件的 OpenAI 设置吗？",
-    a: "不会。脚本只写入 Codex 配置，并把密钥保存为 QINGBOX_API_KEY。它不会修改 OPENAI_API_KEY 或 OPENAI_BASE_URL。之后运行 Codex 时，API 密钥、对话和 Codex 读取的文件会发送到你填写的接口地址。",
+    a: "不会。脚本只写入 Codex 配置，并把密钥保存为 LUMI_API_KEY。它不会修改 OPENAI_API_KEY 或 OPENAI_BASE_URL。之后运行 Codex 时，API 密钥、对话和 Codex 读取的文件会发送到你填写的接口地址。",
   },
 ];
 
@@ -48,11 +48,11 @@ export function Faq() {
       const detail = (event as CustomEvent<number | null>).detail;
       if (typeof detail === "number") setOpen(detail);
     }
-    window.addEventListener("qingbox-open-faq", onOpen);
+    window.addEventListener("lumi-open-faq", onOpen);
     const hash = window.location.hash.replace("#", "");
     const match = /^faq-(\d+)$/.exec(hash);
     if (match) setOpen(Number(match[1]));
-    return () => window.removeEventListener("qingbox-open-faq", onOpen);
+    return () => window.removeEventListener("lumi-open-faq", onOpen);
   }, []);
 
   return (
@@ -89,8 +89,8 @@ export function Footer() {
     <footer className="site-footer">
       <div>
         <strong className="footer-brand">
-          <img src="/brand/qingbox-logo-128.png" alt="" width={28} height={28} />
-          {siteConfig.brandName} · {siteConfig.brandChinese}
+          <img src="/brand/lumi-logo-128.png" alt="" width={28} height={28} />
+          {siteConfig.brandName}
         </strong>
         <p>{siteConfig.brandSubtitle}</p>
       </div>
@@ -113,7 +113,7 @@ export function Footer() {
         <p>配置时请填写你自己的接口地址和 API 密钥。配置完成后，API 密钥、对话和 Codex 读取的文件会发送到你填写的接口地址。</p>
       </div>
       <p className="footer-note">
-        本页提供安装说明和 QingBox 配置脚本。Codex、Claude Code、DeepSeek、千问等名称与软件归各自权利人所有。请只从本页列出的官方渠道下载第三方软件。
+        本页提供安装说明和 Lumi 配置脚本。Codex、Claude Code、DeepSeek、千问等名称与软件归各自权利人所有。请只从本页列出的官方渠道下载第三方软件。
       </p>
     </footer>
   );

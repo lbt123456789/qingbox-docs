@@ -16,7 +16,7 @@ export const faqSearchItems: SearchItem[] = [
   },
   {
     id: "faq-1",
-    label: "我应该先装 QingBox 脚本，还是先装 Codex？",
+    label: "我应该先装 Lumi 脚本，还是先装 Codex？",
     hint: "常见问题",
     keywords: "脚本 安装 顺序 codex",
   },
@@ -60,13 +60,13 @@ export const faqSearchItems: SearchItem[] = [
     id: "faq-8",
     label: "一键脚本会改掉电脑上其他软件的 OpenAI 设置吗？",
     hint: "常见问题 · 配置",
-    keywords: "脚本 openai 环境变量 qingbox_api_key 配置",
+    keywords: "脚本 openai 环境变量 lumi_api_key 配置",
   },
 ];
 
 export const searchIndex: SearchItem[] = [
   { id: "quick-start", label: "快速开始", hint: "从下载工具开始", keywords: "开始 新手" },
-  { id: "download", label: "软件下载", hint: "QingBox 脚本与常用客户端", keywords: "下载 windows macos linux 芯片" },
+  { id: "download", label: "软件下载", hint: "Lumi 脚本与常用客户端", keywords: "下载 windows macos linux 芯片" },
   { id: "clients", label: "常用 AI 软件", hint: "Codex、DeepSeek Harness、Claude Code", keywords: "codex harness dsh claude 下载" },
   { id: "client-harness", label: "DeepSeek Harness", hint: "桌面端与本地网页版", keywords: "deepseek harness dsh npx 下载" },
   {
@@ -106,7 +106,7 @@ export function filterSearch(query: string): SearchItem[] {
 export function jumpToSearchResult(id: string) {
   const faqMatch = /^faq-(\d+)$/.exec(id);
   window.dispatchEvent(
-    new CustomEvent("qingbox-open-faq", { detail: faqMatch ? Number(faqMatch[1]) : null }),
+    new CustomEvent("lumi-open-faq", { detail: faqMatch ? Number(faqMatch[1]) : null }),
   );
   window.setTimeout(() => {
     document.getElementById(id)?.scrollIntoView({ behavior: "smooth", block: "start" });

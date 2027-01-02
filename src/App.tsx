@@ -68,10 +68,10 @@ export default function App() {
 
         <main className="content">
           <section className="hero" id="quick-start">
-            <p className="eyebrow">QingBox AI 工具安装与接入教程</p>
+            <p className="eyebrow">Lumi 工具安装与接入教程</p>
             <h1>把 AI 编程工具装好，并接到 DeepSeek</h1>
             <p>
-              按左侧 6 个步骤完成即可。先下载 QingBox 一键配置工具，再到控制台获取 API 密钥，填写你自己的接口地址，最后用一句测试提示词确认已经连通。
+              按左侧 6 个步骤完成即可。先下载 Lumi 一键配置工具，再到控制台获取 API 密钥，填写你自己的接口地址，最后用一句测试提示词确认已经连通。
             </p>
             <div className="hero-actions">
               <a className="btn btn-primary" href="#download">

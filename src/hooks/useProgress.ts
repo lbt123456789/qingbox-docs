@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { setupSteps } from "../config/siteConfig";
 
-const STORAGE_KEY = "qingbox-setup-progress-v1";
+const STORAGE_KEY = "lumi-setup-progress-v1";
 
 type ProgressMap = Record<string, boolean>;
 

@@ -118,7 +118,7 @@ export function FeaturedDownload() {
                   </a>
                 )}
                 <a className="btn btn-primary" href={script.href} download={script.fileName}>
-                  下载 {script.fileName}
+                  下载 Lumi 配置脚本
                 </a>
               </div>
             </div>
@@ -133,31 +133,31 @@ export function FeaturedDownload() {
               </p>
               {os === "windows" && (
                 <ol>
-                  <li>下载 <code>qingbox-setup-win.bat</code>。如果浏览器提示“此文件可能有害”，选择保留。</li>
+                  <li>下载 Lumi Windows 配置脚本。保存后的文件名是 <code>qingbox-setup-win.bat</code>。如果浏览器提示“此文件可能有害”，选择保留。</li>
                   <li>双击运行。窗口会显示检测到的系统架构，并请你输入接口地址和 API 密钥。</li>
-                  <li>输入时密钥不会显示在屏幕上。确认前，窗口会列出即将写入的 Codex 配置和 QINGBOX_API_KEY。脚本会先备份旧配置，且不会修改 OPENAI_API_KEY 或 OPENAI_BASE_URL。</li>
+                  <li>输入时密钥不会显示在屏幕上。确认前，窗口会列出即将写入的 Codex 配置和 LUMI_API_KEY。脚本会先备份旧配置，且不会修改 OPENAI_API_KEY 或 OPENAI_BASE_URL。</li>
                   <li>完成后关闭窗口，重新打开终端，再运行 <code>codex</code>。</li>
                 </ol>
               )}
               {os === "macos" && (
                 <ol>
-                  <li>下载 <code>qingbox-setup-mac.command</code>。</li>
+                  <li>下载 Lumi macOS 配置脚本。保存后的文件名是 <code>qingbox-setup-mac.command</code>。</li>
                   <li>
                     打开“终端”，进入下载目录后运行：
                     <code>chmod +x qingbox-setup-mac.command && ./qingbox-setup-mac.command</code>
                   </li>
                   <li>如果系统提示无法打开，请在“系统设置 → 隐私与安全性”中允许该脚本。</li>
-                  <li>按提示输入接口地址和 API 密钥。脚本会先备份旧文件，再写入 <code>~/.codex/config.toml</code>，并把密钥保存为仅 Codex 读取的 <code>QINGBOX_API_KEY</code>。它不会修改 <code>OPENAI_API_KEY</code> 或 <code>OPENAI_BASE_URL</code>。完成后重新打开终端，再运行 <code>codex</code>。</li>
+                  <li>按提示输入接口地址和 API 密钥。脚本会先备份旧文件，再写入 <code>~/.codex/config.toml</code>，并把密钥保存为仅 Codex 读取的 <code>LUMI_API_KEY</code>。它不会修改 <code>OPENAI_API_KEY</code> 或 <code>OPENAI_BASE_URL</code>。完成后重新打开终端，再运行 <code>codex</code>。</li>
                 </ol>
               )}
               {os === "linux" && (
                 <ol>
-                  <li>下载 <code>qingbox-setup-linux.sh</code>。</li>
+                  <li>下载 Lumi Linux 配置脚本。保存后的文件名是 <code>qingbox-setup-linux.sh</code>。</li>
                   <li>
                     在下载目录运行：
                     <code>chmod +x qingbox-setup-linux.sh && ./qingbox-setup-linux.sh</code>
                   </li>
-                  <li>按提示输入接口地址和 API 密钥。脚本会先备份旧文件，再写入 <code>~/.codex/config.toml</code>，并把密钥保存为仅 Codex 读取的 <code>QINGBOX_API_KEY</code>。它不会修改 <code>OPENAI_API_KEY</code> 或 <code>OPENAI_BASE_URL</code>。</li>
+                  <li>按提示输入接口地址和 API 密钥。脚本会先备份旧文件，再写入 <code>~/.codex/config.toml</code>，并把密钥保存为仅 Codex 读取的 <code>LUMI_API_KEY</code>。它不会修改 <code>OPENAI_API_KEY</code> 或 <code>OPENAI_BASE_URL</code>。</li>
                   <li>完成后重新打开终端，再运行 <code>codex</code>。</li>
                 </ol>
               )}

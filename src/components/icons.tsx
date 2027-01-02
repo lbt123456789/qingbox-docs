@@ -4,7 +4,7 @@ export function LogoMark({ size = 40 }: { size?: number }) {
   return (
     <img
       className="logo-mark"
-      src="/brand/qingbox-logo-128.png"
+      src="/brand/lumi-logo-128.png"
       alt=""
       width={size}
       height={size}

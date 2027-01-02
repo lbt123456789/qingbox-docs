@@ -38,7 +38,7 @@ const consoleHint = consoleUrl
 
 function unixScript(osLabel) {
   return `#!/usr/bin/env bash
-# QingBox 一键配置脚本 ${version}（${osLabel}）
+# Lumi 一键配置脚本 ${version}（${osLabel}）
 # 只配置 Codex。不会修改 OPENAI_API_KEY 或 OPENAI_BASE_URL。运行 Codex 后，密钥和对话会发送到配置的接口地址。
 set -euo pipefail
 
@@ -51,14 +51,14 @@ WIRE_API="${wireApi}"
 EXAMPLE_URL="${exampleUrl}"
 
 echo "========================================"
-echo " QingBox 一键配置工具  v${version}"
+echo " Lumi 一键配置工具  v${version}"
 echo " 系统：${osLabel}"
 echo "========================================"
 echo
 echo "本脚本只配置 Codex，不会改动其他软件的 OpenAI 设置。"
 echo "它会："
 echo "  1. 询问你自己的接口地址和 API 密钥"
-echo "  2. 备份已有的 ~/.codex/config.toml 和 ~/.qingbox/env"
+echo "  2. 备份已有的 ~/.codex/config.toml 和 ~/.lumi/env"
 echo "  3. 把你填写的接口地址写入 Codex 配置"
 echo "  4. 把密钥保存为仅 Codex 读取的 ${envKey}"
 echo
@@ -130,8 +130,13 @@ esac
 
 CODEX_DIR="\${CODEX_HOME:-$HOME/.codex}"
 CONFIG_FILE="\${CODEX_DIR}/config.toml"
-QINGBOX_DIR="\${HOME}/.qingbox"
-mkdir -p "\${CODEX_DIR}" "\${QINGBOX_DIR}"
+LUMI_DIR="\${HOME}/.lumi"
+mkdir -p "\${CODEX_DIR}" "\${LUMI_DIR}"
+if [ ! -f "\${LUMI_DIR}/env" ] && [ -f "\${HOME}/.qingbox/env" ]; then
+  cp "\${HOME}/.qingbox/env" "\${LUMI_DIR}/env"
+  chmod 600 "\${LUMI_DIR}/env"
+  echo "已从旧配置目录复制本地密钥文件。"
+fi
 
 if [ -f "\${CONFIG_FILE}" ]; then
   BACKUP="\${CONFIG_FILE}.bak.$(date +%Y%m%d%H%M%S)"
@@ -140,7 +145,7 @@ if [ -f "\${CONFIG_FILE}" ]; then
 fi
 
 cat > "\${CONFIG_FILE}" <<EOF
-# 由 QingBox 一键配置工具生成。如需恢复，请使用同目录下的 .bak 备份。
+# 由 Lumi 一键配置工具生成。如需恢复，请使用同目录下的 .bak 备份。
 model = "\${MODEL}"
 model_provider = "\${PROVIDER_ID}"
 
@@ -152,32 +157,32 @@ wire_api = "\${WIRE_API}"
 EOF
 
 # 密钥单独保存在仅本人可读写的文件中，避免写进 config.toml。
-# 只设置 QINGBOX_API_KEY，避免覆盖其他软件正在使用的 OpenAI 环境变量。
-if [ -f "\${QINGBOX_DIR}/env" ]; then
-  ENV_BACKUP="\${QINGBOX_DIR}/env.bak.$(date +%Y%m%d%H%M%S)"
-  cp "\${QINGBOX_DIR}/env" "\${ENV_BACKUP}"
+# 只设置 LUMI_API_KEY，避免覆盖其他软件正在使用的 OpenAI 环境变量。
+if [ -f "\${LUMI_DIR}/env" ]; then
+  ENV_BACKUP="\${LUMI_DIR}/env.bak.$(date +%Y%m%d%H%M%S)"
+  cp "\${LUMI_DIR}/env" "\${ENV_BACKUP}"
   chmod 600 "\${ENV_BACKUP}"
   echo "已备份原密钥文件：\${ENV_BACKUP}"
 fi
 ESCAPED_KEY=\${API_KEY//\\'/\\'\\\\\\'\\'}
 umask 077
-cat > "\${QINGBOX_DIR}/env" <<EOF
-# QingBox 本地环境。不要把这个文件发给别人。
+cat > "\${LUMI_DIR}/env" <<EOF
+# Lumi 本地环境。不要把这个文件发给别人。
 # 只给 Codex 使用，不会改写 OPENAI_API_KEY 或 OPENAI_BASE_URL。
 export \${ENV_KEY_NAME}='\${ESCAPED_KEY}'
 EOF
-chmod 600 "\${QINGBOX_DIR}/env"
+chmod 600 "\${LUMI_DIR}/env"
 
 append_source_line() {
   local rc_file="\$1"
-  local line='[ -f "$HOME/.qingbox/env" ] && . "$HOME/.qingbox/env"'
+  local line='[ -f "$HOME/.lumi/env" ] && . "$HOME/.lumi/env"'
   if [ ! -f "\${rc_file}" ]; then
     printf '%s\\n' "\${line}" > "\${rc_file}"
     echo "已写入 shell 配置：\${rc_file}"
     return
   fi
-  if ! grep -F '. "$HOME/.qingbox/env"' "\${rc_file}" >/dev/null 2>&1; then
-    RC_BACKUP="\${rc_file}.qingbox.bak.$(date +%Y%m%d%H%M%S)"
+  if ! grep -F '. "$HOME/.lumi/env"' "\${rc_file}" >/dev/null 2>&1; then
+    RC_BACKUP="\${rc_file}.lumi.bak.$(date +%Y%m%d%H%M%S)"
     cp "\${rc_file}" "\${RC_BACKUP}"
     printf '\\n%s\\n' "\${line}" >> "\${rc_file}"
     echo "已备份并更新 shell 配置：\${rc_file}"
@@ -225,7 +230,7 @@ $WireApi = "${wireApi}"
 $ExampleUrl = "${exampleUrl}"
 
 Write-Host "========================================"
-Write-Host " QingBox 一键配置工具  v${version}"
+Write-Host " Lumi 一键配置工具  v${version}"
 Write-Host " 系统：Windows"
 Write-Host "========================================"
 Write-Host ""
@@ -305,7 +310,7 @@ if (Test-Path $configFile) {
 }
 
 $config = @"
-# 由 QingBox 一键配置工具生成。如需恢复，请使用同目录下的 .bak 备份。
+# 由 Lumi 一键配置工具生成。如需恢复，请使用同目录下的 .bak 备份。
 model = "$Model"
 model_provider = "$ProviderId"
 
@@ -319,15 +324,21 @@ wire_api = "$WireApi"
 $utf8 = New-Object System.Text.UTF8Encoding $false
 [System.IO.File]::WriteAllText($configFile, $config.Replace("\`r\`n", "\`n") + "\`n", $utf8)
 
-$qingboxDir = Join-Path $env:USERPROFILE ".qingbox"
-New-Item -ItemType Directory -Force -Path $qingboxDir | Out-Null
+$lumiDir = Join-Path $env:USERPROFILE ".lumi"
+New-Item -ItemType Directory -Force -Path $lumiDir | Out-Null
 $existingKey = [Environment]::GetEnvironmentVariable($EnvKeyName, "User")
+if ([string]::IsNullOrEmpty($existingKey)) {
+  $legacyKey = [Environment]::GetEnvironmentVariable("QINGBOX_API_KEY", "User")
+  if (-not [string]::IsNullOrEmpty($legacyKey)) {
+    $existingKey = $legacyKey
+  }
+}
 if (-not [string]::IsNullOrEmpty($existingKey)) {
   $stamp = Get-Date -Format "yyyyMMddHHmmss"
-  $keyBackup = Join-Path $qingboxDir "env-backup-$stamp.txt"
+  $keyBackup = Join-Path $lumiDir "env-backup-$stamp.txt"
   $utf8Backup = New-Object System.Text.UTF8Encoding $false
   [System.IO.File]::WriteAllText($keyBackup, "$EnvKeyName=$existingKey\`n", $utf8Backup)
-  Write-Host "已备份原有 $EnvKeyName 到：$keyBackup"
+  Write-Host "已备份原有密钥到：$keyBackup"
 }
 
 [Environment]::SetEnvironmentVariable($EnvKeyName, $apiKey, "User")
@@ -356,7 +367,7 @@ Write-Host "按 Enter 键关闭窗口。"
   const header = [
     "@echo off",
     "chcp 65001 >nul",
-    "title QingBox 一键配置工具",
+    "title Lumi 一键配置工具",
     "powershell -NoProfile -ExecutionPolicy Bypass -Command \"iex ((Get-Content -LiteralPath '%~f0' -Encoding UTF8 | Select-Object -Skip 5) -join [char]10)\"",
     "exit /b",
     "",
@@ -397,7 +408,7 @@ await writeFile(
   "utf8",
 );
 
-console.log("已生成 QingBox 一键配置脚本：");
+console.log("已生成 Lumi 一键配置脚本：");
 for (const [name, hash] of Object.entries(checksums)) {
   console.log(`  ${name}  ${hash}`);
 }
