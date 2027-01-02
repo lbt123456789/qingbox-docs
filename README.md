@@ -1,6 +1,6 @@
-# QingBox 晴盒 AI 文档站
+# Lumi 文档站
 
-这是 QingBox（晴盒 AI）的简体中文安装与接入文档站。页面包含下载入口、6 步教程、常见问题，以及可直接下载的一键配置脚本。
+这是 Lumi 的简体中文安装与接入文档站。页面包含下载入口、6 步教程、常见问题，以及可直接下载的一键配置脚本。
 
 ## 本地运行
 
@@ -29,7 +29,7 @@ npm run preview
 1. 更换控制台地址：修改 `consoleUrl`。留空则页面不显示控制台按钮。
 2. 更换默认模型：修改 `defaultModel`。接口地址不写死，由用户在脚本和配置生成器里自己填写。
 3. 软件发了新版本：修改 `versions` 里的版本号，并同步更新对应下载 URL。
-4. 以后有 QingBox 图形安装包：把 `qingboxTool.installers` 里对应系统和芯片的 `null` 改成 `.exe` / `.dmg` 下载地址。页面会自动出现“下载图形安装包”按钮。
+4. 以后有 Lumi 图形安装包：把 `qingboxTool.installers` 里对应系统和芯片的 `null` 改成 `.exe` / `.dmg` 下载地址。页面会自动出现“下载图形安装包”按钮。
 5. 更换客服邮箱：修改 `support.email`。
 
 修改默认模型或控制台地址后运行：
@@ -45,7 +45,9 @@ npm run sync-scripts
 - `public/downloads/qingbox-setup-linux.sh`
 - `public/downloads/checksums.json`
 
-这些脚本只在用户自己的电脑上询问接口地址和 API 密钥，并写入 Codex 配置和 `QINGBOX_API_KEY`。它们不会修改 `OPENAI_API_KEY` 或 `OPENAI_BASE_URL`。之后运行 Codex 时，API 密钥、对话和 Codex 读取的文件会发送到用户填写的接口地址。
+下载地址沿用原来的文件名，避免已经发出去的链接失效。页面上的名称显示为 Lumi。
+
+这些脚本只在用户自己的电脑上询问接口地址和 API 密钥，并写入 Codex 配置和 `LUMI_API_KEY`。它们不会修改 `OPENAI_API_KEY` 或 `OPENAI_BASE_URL`。之后运行 Codex 时，API 密钥、对话和 Codex 读取的文件会发送到用户填写的接口地址。
 
 ## 页面结构
 

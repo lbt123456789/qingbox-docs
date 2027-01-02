@@ -1,27 +1,27 @@
 #!/usr/bin/env bash
-# QingBox 一键配置脚本 1.0.0（Linux）
+# Lumi 一键配置脚本 1.1.0（Linux）
 # 只配置 Codex。不会修改 OPENAI_API_KEY 或 OPENAI_BASE_URL。运行 Codex 后，密钥和对话会发送到配置的接口地址。
 set -euo pipefail
 
 BASE_URL=""
 MODEL="deepseek-chat"
-PROVIDER_ID="qingbox"
-PROVIDER_NAME="QingBox"
-ENV_KEY_NAME="QINGBOX_API_KEY"
+PROVIDER_ID="lumi"
+PROVIDER_NAME="Lumi"
+ENV_KEY_NAME="LUMI_API_KEY"
 WIRE_API="chat"
 EXAMPLE_URL="https://your-api-endpoint.example.com/v1"
 
 echo "========================================"
-echo " QingBox 一键配置工具  v1.0.0"
+echo " Lumi 一键配置工具  v1.1.0"
 echo " 系统：Linux"
 echo "========================================"
 echo
 echo "本脚本只配置 Codex，不会改动其他软件的 OpenAI 设置。"
 echo "它会："
 echo "  1. 询问你自己的接口地址和 API 密钥"
-echo "  2. 备份已有的 ~/.codex/config.toml 和 ~/.qingbox/env"
+echo "  2. 备份已有的 ~/.codex/config.toml 和 ~/.lumi/env"
 echo "  3. 把你填写的接口地址写入 Codex 配置"
-echo "  4. 把密钥保存为仅 Codex 读取的 QINGBOX_API_KEY"
+echo "  4. 把密钥保存为仅 Codex 读取的 LUMI_API_KEY"
 echo
 echo "之后运行 Codex 时，API 密钥、对话和 Codex 读取的文件会发送到你填写的接口地址。"
 echo "脚本不会修改 OPENAI_API_KEY 或 OPENAI_BASE_URL。"
@@ -91,8 +91,13 @@ esac
 
 CODEX_DIR="${CODEX_HOME:-$HOME/.codex}"
 CONFIG_FILE="${CODEX_DIR}/config.toml"
-QINGBOX_DIR="${HOME}/.qingbox"
-mkdir -p "${CODEX_DIR}" "${QINGBOX_DIR}"
+LUMI_DIR="${HOME}/.lumi"
+mkdir -p "${CODEX_DIR}" "${LUMI_DIR}"
+if [ ! -f "${LUMI_DIR}/env" ] && [ -f "${HOME}/.qingbox/env" ]; then
+  cp "${HOME}/.qingbox/env" "${LUMI_DIR}/env"
+  chmod 600 "${LUMI_DIR}/env"
+  echo "已从旧配置目录复制本地密钥文件。"
+fi
 
 if [ -f "${CONFIG_FILE}" ]; then
   BACKUP="${CONFIG_FILE}.bak.$(date +%Y%m%d%H%M%S)"
@@ -101,7 +106,7 @@ if [ -f "${CONFIG_FILE}" ]; then
 fi
 
 cat > "${CONFIG_FILE}" <<EOF
-# 由 QingBox 一键配置工具生成。如需恢复，请使用同目录下的 .bak 备份。
+# 由 Lumi 一键配置工具生成。如需恢复，请使用同目录下的 .bak 备份。
 model = "${MODEL}"
 model_provider = "${PROVIDER_ID}"
 
@@ -113,32 +118,32 @@ wire_api = "${WIRE_API}"
 EOF
 
 # 密钥单独保存在仅本人可读写的文件中，避免写进 config.toml。
-# 只设置 QINGBOX_API_KEY，避免覆盖其他软件正在使用的 OpenAI 环境变量。
-if [ -f "${QINGBOX_DIR}/env" ]; then
-  ENV_BACKUP="${QINGBOX_DIR}/env.bak.$(date +%Y%m%d%H%M%S)"
-  cp "${QINGBOX_DIR}/env" "${ENV_BACKUP}"
+# 只设置 LUMI_API_KEY，避免覆盖其他软件正在使用的 OpenAI 环境变量。
+if [ -f "${LUMI_DIR}/env" ]; then
+  ENV_BACKUP="${LUMI_DIR}/env.bak.$(date +%Y%m%d%H%M%S)"
+  cp "${LUMI_DIR}/env" "${ENV_BACKUP}"
   chmod 600 "${ENV_BACKUP}"
   echo "已备份原密钥文件：${ENV_BACKUP}"
 fi
 ESCAPED_KEY=${API_KEY//\'/\'\\\'\'}
 umask 077
-cat > "${QINGBOX_DIR}/env" <<EOF
-# QingBox 本地环境。不要把这个文件发给别人。
+cat > "${LUMI_DIR}/env" <<EOF
+# Lumi 本地环境。不要把这个文件发给别人。
 # 只给 Codex 使用，不会改写 OPENAI_API_KEY 或 OPENAI_BASE_URL。
 export ${ENV_KEY_NAME}='${ESCAPED_KEY}'
 EOF
-chmod 600 "${QINGBOX_DIR}/env"
+chmod 600 "${LUMI_DIR}/env"
 
 append_source_line() {
   local rc_file="$1"
-  local line='[ -f "$HOME/.qingbox/env" ] && . "$HOME/.qingbox/env"'
+  local line='[ -f "$HOME/.lumi/env" ] && . "$HOME/.lumi/env"'
   if [ ! -f "${rc_file}" ]; then
     printf '%s\n' "${line}" > "${rc_file}"
     echo "已写入 shell 配置：${rc_file}"
     return
   fi
-  if ! grep -F '. "$HOME/.qingbox/env"' "${rc_file}" >/dev/null 2>&1; then
-    RC_BACKUP="${rc_file}.qingbox.bak.$(date +%Y%m%d%H%M%S)"
+  if ! grep -F '. "$HOME/.lumi/env"' "${rc_file}" >/dev/null 2>&1; then
+    RC_BACKUP="${rc_file}.lumi.bak.$(date +%Y%m%d%H%M%S)"
     cp "${rc_file}" "${RC_BACKUP}"
     printf '\n%s\n' "${line}" >> "${rc_file}"
     echo "已备份并更新 shell 配置：${rc_file}"

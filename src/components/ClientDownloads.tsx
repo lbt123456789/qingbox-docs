@@ -134,7 +134,7 @@ export function ClientDownloads() {
 
       <div className="callout callout-tip">
         <strong>把 Codex 安装好，并接入 DeepSeek</strong>
-        <p>可以先安装 Codex，再用 QingBox 接入 DeepSeek；也可以直接在下面安装 DeepSeek Harness 或 Claude Code。</p>
+        <p>可以先安装 Codex，再用 Lumi 接入 DeepSeek；也可以直接在下面安装 DeepSeek Harness 或 Claude Code。</p>
       </div>
 
       <div className="client-stack">

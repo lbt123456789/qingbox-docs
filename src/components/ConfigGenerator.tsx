@@ -35,7 +35,7 @@ export function ConfigGenerator() {
   const configToml = useMemo(
     () =>
       [
-        "# 由 QingBox 配置生成器在浏览器本地生成",
+        "# 由 Lumi 配置生成器在浏览器本地生成",
         `model = "${tomlEscape(model)}"`,
         `model_provider = "${siteConfig.providerId}"`,
         "",
@@ -60,12 +60,12 @@ export function ConfigGenerator() {
   return (
     <section className="generator" id="config-generator" aria-labelledby="generator-title">
       <div className="generator-head">
-        <img src="/brand/qingbox-logo-128.png" alt="" width={36} height={36} />
+        <img src="/brand/lumi-logo-128.png" alt="" width={36} height={36} />
         <div>
           <h4 id="generator-title">Codex 配置一键生成器</h4>
           <p>
             填写你自己的接口地址和 API 密钥，并选择模型后，下面会立刻生成可复制的配置。配置内容只在当前浏览器里生成。
-            环境变量只设置 QINGBOX_API_KEY，供 Codex 读取，不会改写其他软件使用的 OPENAI_API_KEY。
+            环境变量只设置 LUMI_API_KEY，供 Codex 读取，不会改写其他软件使用的 OPENAI_API_KEY。
             配置完成后，API 密钥、对话和 Codex 读取的文件会发送到你填写的接口地址。
           </p>
         </div>

@@ -33,15 +33,15 @@ export function Tutorial() {
       <article className="step-article" id="step-1">
         <h3>1. 下载工具</h3>
         <p>
-          先下载 QingBox 一键配置脚本。它只在本机为 Codex 写入接口地址，并把密钥保存为 QINGBOX_API_KEY，后面安装 Codex 时会用到。
+          先下载 Lumi 一键配置脚本。它只在本机为 Codex 写入接口地址，并把密钥保存为 LUMI_API_KEY，后面安装 Codex 时会用到。
           如果你更习惯图形界面，可以同时下载 Codex 桌面端。
         </p>
         <ol>
-          <li>回到上方“下载 QingBox 一键配置工具”，选择系统和芯片。</li>
+          <li>回到上方“下载 Lumi 一键配置工具”，选择系统和芯片。</li>
           <li>下载对应脚本，并展开“安装说明与校验”核对文件名。</li>
           <li>再到“常用 AI 软件与离线安装包”下载 Codex CLI，或按需下载 Codex 桌面端。</li>
         </ol>
-        <DoneMark>下载文件夹里已经能看到 QingBox 脚本，或已经看到 Codex 安装包。</DoneMark>
+        <DoneMark>下载文件夹里已经能看到 Lumi 脚本，或已经看到 Codex 安装包。</DoneMark>
         <FixMark>
           <p>浏览器拦截下载时，选择“保留”或“仍要下载”。公司电脑如果禁止运行脚本，请联系管理员协助，不要改用来路不明的安装包。</p>
         </FixMark>
@@ -110,7 +110,7 @@ export function Tutorial() {
         <p>
           这一步把你自己的 API 密钥和接口地址交给 Codex。推荐直接运行刚才下载的一键脚本。脚本会请你填写接口地址，默认模型是
           <code> {siteConfig.defaultModel} </code>
-          。脚本只设置 QINGBOX_API_KEY，不会修改其他软件使用的 OPENAI_API_KEY 或 OPENAI_BASE_URL。之后运行 Codex 时，API 密钥、对话和 Codex 读取的文件会发送到你填写的接口地址。
+          。脚本只设置 LUMI_API_KEY，不会修改其他软件使用的 OPENAI_API_KEY 或 OPENAI_BASE_URL。之后运行 Codex 时，API 密钥、对话和 Codex 读取的文件会发送到你填写的接口地址。
         </p>
         <p>如果需要手动核对，可以参考下面这些值。接口地址请填写你自己的，不要使用示例地址：</p>
         <ul>

@@ -1,11 +1,11 @@
 /**
- * QingBox 站点唯一配置入口。
+ * Lumi 站点唯一配置入口。
  *
  * 站长以后只改这个文件，就可以更新：
  * - 控制台地址、示例接口地址、默认模型
  * - 各软件版本号与下载链接
  * - 客服联系方式
- * - QingBox 图形安装包地址（目前还没有 .exe / .dmg 时保持 null，页面会改为下载一键配置脚本）
+ * - Lumi 图形安装包地址（目前还没有 .exe / .dmg 时保持 null，页面会改为下载一键配置脚本）
  *
  * 修改 defaultModel、consoleUrl 之后，请运行：
  *   npm run sync-scripts
@@ -48,11 +48,11 @@ function codexAsset(fileName: string): string {
 }
 
 export const siteConfig = {
-  brandName: "QingBox",
-  brandChinese: "晴盒 AI",
-  brandSubtitle: "晴盒 AI · 工具安装与接入教程",
+  brandName: "Lumi",
+  brandChinese: "Lumi",
+  brandSubtitle: "工具安装与接入教程",
   siteDescription:
-    "QingBox（晴盒 AI）帮助新手下载 AI 工具，填写自己的接口地址和 API 密钥，并把 Codex 接入 DeepSeek。",
+    "Lumi 帮助新手下载 AI 工具，填写自己的接口地址和 API 密钥，并把 Codex 接入 DeepSeek。",
 
   /** 右上角「控制台」按钮跳转地址。留空则不显示该按钮。 */
   consoleUrl: "https://platform.deepseek.com",
@@ -86,9 +86,9 @@ export const siteConfig = {
    */
   wireApi: "chat" as "chat" | "responses",
 
-  providerId: "qingbox",
-  providerName: "QingBox",
-  envKeyName: "QINGBOX_API_KEY",
+  providerId: "lumi",
+  providerName: "Lumi",
+  envKeyName: "LUMI_API_KEY",
 
   support: {
     /** 换成真实客服邮箱。留空则页脚不显示邮箱。 */
@@ -98,7 +98,7 @@ export const siteConfig = {
   },
 
   versions: {
-    qingboxScript: "1.0.0",
+    qingboxScript: "1.1.0",
     codexCli: "0.180.0",
     nodeMin: "20",
   },
@@ -116,10 +116,10 @@ export const siteConfig = {
   },
 
   qingboxTool: {
-    title: "下载 QingBox 一键配置工具",
+    title: "下载 Lumi 一键配置工具",
     badge: "推荐先安装",
     summary:
-      "先下载对应系统的一键配置脚本。脚本只在本机配置 Codex：请你填写自己的接口地址和 API 密钥，并把密钥保存为仅 Codex 读取的 QINGBOX_API_KEY。之后运行 Codex 时，密钥、对话和 Codex 读取的文件会发送到你填写的接口地址。脚本不会修改其他软件使用的 OPENAI_API_KEY 或 OPENAI_BASE_URL。",
+      "先下载对应系统的一键配置脚本。脚本只在本机配置 Codex：请你填写自己的接口地址和 API 密钥，并把密钥保存为仅 Codex 读取的 LUMI_API_KEY。之后运行 Codex 时，密钥、对话和 Codex 读取的文件会发送到你填写的接口地址。脚本不会修改其他软件使用的 OPENAI_API_KEY 或 OPENAI_BASE_URL。",
     /**
      * 以后如果有图形安装包，把对应芯片的 url 从 null 改成真实下载地址。
      * 页面会优先展示安装包按钮，脚本仍保留为备用方式。
